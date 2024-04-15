@@ -1,19 +1,17 @@
 ---
-sort: 3
+sort: 2
 ---
 
-# How to Contribute
+# How to Submit Results
 
-## PyMIDAS Source Code on Github 
+## We are Working on this But For just for a Laugh - individual LCModel files? 
 
-PyMIDAS is an open-source project hosted on Github under the BSD 3-clause License. We welcome anyone that wants to help with developing or extending functionality within the project.
+As people sign up to participate, we will assign them their own Box folder into which results can be uploaded.
 
-Clone the [PyMIDAS repository on Github](<https://github.com/bsoher/pymidas>) to your local machine. And when your changes are stable and tested, create a *Pull Request* for us to review.  
+More details as we figure them out.
 
-If you are planning a major change/extension, please feel free to contact us in advance to discuss how best to make this addition.
+## Questions?
 
-## Bug Reports
-
-If you have questions, comments or a solution about some topic in PyMIDAS, please email to **brian dot soher at duke dot edu** 
+If you have questions, comments or some other issue, please email to **bobsfittingchallenge2024@gmail.com** 
 
 
