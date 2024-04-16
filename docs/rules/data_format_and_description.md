@@ -2,7 +2,7 @@
 sort: 3
 ---
 
-# Fitting Challenge 2024 Data Format and Description
+# An Example Data Set 
 
 ## Overview 
 
@@ -10,7 +10,7 @@ The 2024 SI Data Fitting Challenge will test the ability of SI data processing a
 
 High resolution SI data sets have been sampled to lower resolution data sets that simulate FID-SI dat acquisitions.  There are 24 simulated data sets that are included in the Challenge to accomodate various forms of fitting, including those that need training data sets. 
 
-### What are We Offereing Here
+### What are We Offering Here
 
 Using the link below, you can take a look at an example data set similar to the ones that will be provided in the Fitting Challenge. This gives folks a chance to understand what the scale and complexity of the data processing and analysis might look like.
 

@@ -2,7 +2,7 @@
 sort: 1
 ---
 
-# Signing Up for the 2024 SI Data Fitting Challenge
+# How to Sign Up 
 
 ## Overview 
 

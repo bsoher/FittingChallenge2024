@@ -2,7 +2,7 @@
 sort: 2
 ---
 
-# How to Access Fitting Challenge 2024 Data
+# Accessing Full Data Set
 
 ## Overview 
 
