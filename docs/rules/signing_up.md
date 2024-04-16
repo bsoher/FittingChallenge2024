@@ -12,11 +12,18 @@ High resolution SI data sets have been sampled to lower resolution data sets tha
 
 ### Step 0 - Feel Free to Browse the Data
 
-Blah blah blah
+You know, "Try before you buy!".  Here's the link to the page describing the Data formats and contents. 
+
+[The Data Format and Description Page](data_format_and_description.md)
 
 ### Step 1 - Email Us
 
-Blah blah blah
+Here's the info we need in an email to allow us to register your (and/or your team) in the competition.
+
+- Your 'team name' for describing you in the rankings
+- A valid email for contacting you
+- A third thing xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+- A fouth thing yyyyyyyyyyyyyyyyyyyyyyyyyyyy
 
 ### Step 2 - We Will Send you a Link to a Box Folder for Uploading Results 
 
