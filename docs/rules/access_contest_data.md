@@ -10,6 +10,8 @@ The 2024 SI Data Fitting Challenge will test the ability of SI data processing a
 
 High resolution SI data sets have been sampled to lower resolution data sets that simulate FID-SI dat acquisitions.  There are 24 simulated data sets that are included in the Challenge to accomodate various forms of fitting, including those that need training data sets. 
 
+brian was here
+
 ### Step 1 - Sign up for the Challenge
 
 Blah blah blah
