@@ -23,7 +23,7 @@ Here's the info we need in an email to allow us to register your (and/or your te
 - Your 'team name' for describing you in the rankings
 - A valid email for contacting you
 - A third thing xxxxxxxxxxxxxxxxxxxxxxxxxxxx
-- A fouth thing yyyyyyyyyyyyyyyyyyyyyyyyyyyy
+- A fouth thing yyyyyyyyyyyyyyytttttttttttttt
 
 ### Step 2 - We Will Send you a Link to a Box Folder for Uploading Results 
 
