@@ -1,5 +1,5 @@
 ---
-sort: 2
+sort: 3
 ---
 
 # Accessing Full Data Set
@@ -12,7 +12,7 @@ High resolution SI data sets have been sampled to lower resolution data sets tha
 
 ### Step 1 - Sign up for the Challenge
 
-Email the following information to Chao Ma at: chao.ma.cm2943@yale.edu  
+Email the following information to us at: fittingchallenge@gmail.edu  
 
 - The name(s) of the people on your team
 - Your email contact

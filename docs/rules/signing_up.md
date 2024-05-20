@@ -8,31 +8,31 @@ sort: 1
 
 The 2024 SI Data Fitting Challenge will test the ability of SI data processing and spectral analysis pipelines to create accurate metabolite maps from simulated SI data. The simulated data is based on real world segmented brain shapes and tissue contents. Variability in water, lipid and B0 field inhomogeneity have been included. 
 
-High resolution SI data sets have been sampled to lower resolution data sets that simulate FID-SI dat acquisitions.  There are 24 simulated data sets that are included in the Challenge to accomodate various forms of fitting, including those that need training data sets. 
+High resolution FID-SI data sets have been sampled to lower resolution data sets that simulate more typical FID-SI data acquisitions. There are 24 simulated data sets that are included in the Challenge to accomodate various forms of fitting, including those that need training data sets. However, only a subset of those data sets will be scored for the final results. 
 
 ### Step 0 - Feel Free to Browse the Data
 
-You know, "Try before you buy!".  Here's the link to the page describing the Data formats and contents. 
+You know, "Try before you buy!". Here's the link to a page describing the Data formats and contents of a single Challenge data set. We have also provided example code for reading this data set in both Python and Matlab. 
 
-[The Data Format and Description Page](data_format_and_description.md)
+[The Data Format and Example Data Page](data_format_and_description.md)
 
 ### Step 1 - Email Us
 
-Here's the info we need in an email to allow us to register your (and/or your team) in the competition.
+To allow us to register your (and/or your team) in the competition, please email us: 
+- your **'Team Name'** for describing you in the rankings 
+- a **valid email** by which we can contact you.
 
-- Your 'team name' for describing you in the rankings
-- A valid email for contacting you
-- A third thing xxxxxxxxxxxxxxxxxxxxxxxxxxxx
-- A fouth thing yyyyyyyyyyyyyyytttttttttttttt
+### Step 2 - What you get next ... 
 
-### Step 2 - We Will Send you a Link to a Box Folder for Uploading Results 
-
-Blah blah blah
+- We will send you a link to a Box Folder (hosted by Duke University) that you can use for uploading results. Only you/your team will have access to that folder.
+- We will also send you a 'Unique ID' that you should use to identify yourself if you email questions and your submitted results when you upload them
 
 ### Step 3 - Ongoing Reminders, Questions and Hysterical Rejoinder
 
-We will occasionally email the participants with any ongoing updates to the data or rules.
+We may occasionally email participants with any ongoing updates to the data or rules.
 
-Please email us if you have questions.
+We will also update the [FAQ Page](faq_page.md) with any relevant info/questions.
 
-We will also update the FAQ page with any relevant info/questions.
+## Questions?
+
+If you have questions, comments or some other issue, please email to **fittingchallenge@gmail.com** 

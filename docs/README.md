@@ -4,7 +4,7 @@
 
 ## Overview 
 
-This Fitting Challenge will test the abilities of data processing and spectral analysis pipelines  to create accurate metabolite maps from a group of simulated FID-SI data set with a variety of artifacts.
+This Fitting Challenge will test the ability of data processing and spectral analysis pipelines to create accurate metabolite maps from a group of simulated FID-SI data sets with a variety of artifacts.
 
 ### Timeline and Deadlines
 
@@ -12,7 +12,7 @@ This Fitting Challenge will test the abilities of data processing and spectral a
 - Jun 3 - Training data set released online
 - Jul 5 - Testing data set released online
 - Aug 5 - Challenge results submission Opens
-- **Sep 12 - Challenge Results Submission DEADLINE**
+- **Sep 12 - Results Submission DEADLINE**
 - Oct 18 - Winners of Challenge announced at MRS Workshop
 
 More details on all of these deadlines and rules can be found in the links on the left. 
