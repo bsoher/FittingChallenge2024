@@ -1,4 +1,4 @@
-![](D:\Users\bsoher\code\repo_github\FittingChallenge2024\docs\rules\figs\splash_graphic.png)
+![Splash Banner](/FittingChallenge2024/assets/splash_graphic.png)
 
 # SI Fitting Challenge 2024
 

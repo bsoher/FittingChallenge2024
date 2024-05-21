@@ -12,24 +12,21 @@ High resolution SI data sets have been sampled to lower resolution data sets tha
 
 ### Step 1 - Sign up for the Challenge
 
-Email the following information to Chao Ma at: chao.ma.cm2943@yale.edu  
+Email the following information to us at: **fittingchallenge2024@gmail.com**  
 
 - The name(s) of the people on your team
 - Your email contact
 - (optional) general description of your methods (traditional least-squares?, neural networks? etc.)
-
-### Step 2 - Download the Challenge Data
-
-- Download the training/test data (see Timeline for access dates)
-- Fit the data and format results into NIfTI/NIfTI-MRS formats
-
-### Step 3 - Upload Results
-
 - Once, registered: 
   - you will receive a link to a Box folder into which you can upload results
   - You will also receive a unique 'Team ID' that must be used to identify results 
+
+### Step 2 - Fit Data and Upload Results
+
+- Download the training/test data (see Timeline for access dates)
+- Fit the data and format results into NIfTI/NIfTI-MRS formats
 - Result files can be uploaded at any time
 - Changes (delete/re-upload etc.) can be made at any time up to the Deadline
-- See 'Submit Results' page for more details on required files and formats
+- See ['Submit Results'](submit_results.md) page for more details on required files and formats
 
 
