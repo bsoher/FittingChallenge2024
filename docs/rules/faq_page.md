@@ -6,7 +6,7 @@ sort: 5
 
 This page will be updated with information as folks ask us questions that everyone might benefit from hearing the answer.
 
-If you have questions, comments or some other issue, please email to **fittingchallenge@gmail.com**
+If you have questions, comments or some other issue, please email to **fittingchallenge2024@gmail.com**
 
 ## Questions
 

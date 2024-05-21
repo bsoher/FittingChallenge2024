@@ -18,9 +18,9 @@ You know, "Try before you buy!". Here's the link to a page describing the Data f
 
 ### Step 1 - Email Us
 
-To allow us to register your (and/or your team) in the competition, please email us: 
-- your **'Team Name'** for describing you in the rankings 
-- a **valid email** by which we can contact you.
+To allow us to register your (and/or your team) in the competition, send us email an email at **fittingchallenge2024@gmail.com** that includes: 
+- Your **'Team Name'** for describing you in the rankings 
+- A **valid email** by which we can contact you.
 
 ### Step 2 - What you get next ... 
 

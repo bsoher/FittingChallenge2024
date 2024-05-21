@@ -6,9 +6,9 @@ sort: 4
 
 ## Results should be submitted in NIfTI and NIfTI-MRS data formats 
 
-We have provided example code for reading/writing NIfTI-MRS data file in the Box Folder containing the Example Dataset (see [Example Data Page](data_format_and_description.md))
+We have provided example code for reading/writing NIfTI-MRS data file in the [Box Folder containing the Example Dataset](https://duke.box.com/s/ybwrhzg8f35s4vt46c0wyjw3v8w5kmbi) (see [Example Data Page](data_format_and_description.md))
 
-- Maps of parametric results (metabolite areas, B0 maps, etc.) should be saved to 32 bit float NIfTI data format at the same spatial resolution as the FID-SI data.  
+- Maps of parametric results (metabolite areas, B0 maps, etc.) should be saved to 32 bit float NIfTI data format at the same **spatial resolution** as the FID-SI data.  
 - Example fitted spectra for metabolite, baseline, or macromolecule signals should be saved to NIfTI-MRS data formats.
 - Results files should be named using the following pattern
   - \<unique id>_\<parameter map name>.nii
