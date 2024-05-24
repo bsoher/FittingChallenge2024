@@ -18,17 +18,23 @@ Using the link below, you can download one example data set similar to the ones 
 
 Use [this link to access the Example Data Box folder](https://duke.box.com/s/ybwrhzg8f35s4vt46c0wyjw3v8w5kmbi) hosted by Dr. Soher at Duke. The folder has MRI and SI data files in NIfTI and NIfTI-MRS data formats, respectively. 
 
-MRI data files provided:
+Image data files provided:
 - T1w image stack 
 - B0 map image stack
-- GM/WM segmentation image stacks
+- Brain mask image stack
+- Metabolite area ground truth maps (x14, one for each metabolite)
 
-FID-SI data file parameters:
+Spectral data files provided
 - k-space data for FID-SI data acquisition
-- TR/TE = 2s/5ms
-- sweepwidth=5khz
-- matrix = 64,64,32,512 (x,y,z,t)
-- FID-SI data was created using the T1w images, so it is co-localized with the various MRI image stacks 
+  - TR/TE = 450ms/1ms
+  - sweepwidth=1250khz
+  - center frequency offset = -2.0 ppm
+  - center frequencey = 127.8 MHz
+  - matrix = 64,64,32,384 (x,y,z,t)
+  - FID-SI data was created using the T1w images, so it is co-localized with the various MRI image stacks
+- Metabolite basis files
+  - one for each metabolite (so 14 files with metabolite abbreviation in filename)
+  - matrix = 1,1,1,12500 (x,y,z,t)
 
 ### Example Data Set Format 
 

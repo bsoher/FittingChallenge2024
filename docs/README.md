@@ -8,8 +8,8 @@ This Fitting Challenge will test the ability of data processing and spectral ana
 
 ### Timeline and Deadlines
 
-- May 20 - Example FID-SI data set released online
-- Jun 3 - Training data set released online
+- May 27 - Example FID-SI data set released online
+- Jun 10 - Training data set released online
 - Jul 5 - Testing data set released online
 - Aug 5 - Challenge results submission Opens
 - **Sep 12 - Results Submission DEADLINE**

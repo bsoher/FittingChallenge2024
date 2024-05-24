@@ -13,7 +13,7 @@ We have provided example code for reading/writing NIfTI-MRS data file in the [Bo
 - Results files should be named using the following pattern
   - \<unique id>_\<parameter map name>.nii
   - ex. 1001_area_naa.nii or 1001_area_mins.nii and so on. 
-  - The list of parameter maps includes:
+  - The list of parameter map names includes:
     - area_asp, area_gaba, area_gln, area_glu
     - area_lac, area_lac41, area_mins
     - area_naa, area_naag, area_pe, area_pe40
