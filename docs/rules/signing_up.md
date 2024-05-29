@@ -12,7 +12,7 @@ High resolution FID-SI data sets have been sampled to lower resolution data sets
 
 ### Step 0 - Feel Free to Browse the Data
 
-You know, "Try before you buy!". Here's the link to a page describing the Data formats and contents of a single Challenge data set. We have also provided example code for reading this data set in both Python and Matlab. 
+You know, "Try before you buy!". Here's a link to a page describing the Data formats and contents of a single Challenge data set. We have also provided example code for reading this data set in both Python and Matlab. 
 
 [The Data Format and Example Data Page](data_format_and_description.md)
 
@@ -36,4 +36,4 @@ We will also update the [FAQ Page](faq_page.md) with any relevant info/questions
 
 ## Questions?
 
-If you have questions, comments or some other issue, please email to **fittingchallenge@gmail.com** 
+If you have questions, comments or some other issue, please email to **fittingchallenge2024@gmail.com** 
