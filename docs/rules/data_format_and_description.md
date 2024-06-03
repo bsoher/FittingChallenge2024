@@ -66,11 +66,11 @@ Subdir **basis_macromol_3T** - Macromolecule basis files in NIfTI-MRS format
 
 ### Code Examples for Accessing the Data 
 
-The **code_examples_for_accessing_data** subdirectory contains the Matlab and Python example code. As mentioned before, we are using NIfTI and NIfTI-MRS data formats to store our MRI and FID-SI data files, respectively. 
+The **code_examples_for_accessing_data** subdirectory contains the Matlab and Python example code. As mentioned before, we are using NIfTI and NIfTI-MRS data formats to store our MRI and FID-SI data files, respectively. The NIfTI formatted files are just image arrays saved at the FID-SI spatial dimensions and can be accessed by typical NIfTI code methods. Our examples are mainly meant to inform about the newer NIfTI-MRS format.
 
-Subdir **matlab_general_example** contains two files that show how to load/save NIfTI-MRS data. The 'load_nifti_mrs.m' file will also display the spectrum for the central k-space data in the '~example_data\mrs_fids_si_data.nii.gz' file.
+Subdir **matlab_general_example** contains a file that show how to load NIfTI-MRS data. The 'load_nifti_mrs.m' file will display the spectrum for the central k-space data in the '~example_data\mrs_fids_si_data.nii.gz' file.
 
-Subdir **python_general_example** contains two files that show how to load/save NIfTI-MRS data. The 'load_nifti_mrs.py' file will also display the spectrum for the central k-space data in the '~example_data\mrs_fids_si_data.nii.gz' file.
+Subdir **python_general_example** contains two files that show how to load/save NIfTI-MRS data. The 'load_nifti_mrs.py' file will display the spectrum for the central k-space data in the '~example_data\mrs_fids_si_data.nii.gz' file.
 
 To help out folks unfamiliar with the NIfTI-MRS formats, we have included example Python and Matlab code that show how to access the FID-SI (NIfTI-MRS) data. [And, here is a link to the main reference site for NIfTI-MRS format](https://wtclarke.github.io/mrs_nifti_standard/index.html). 
 
