@@ -18,40 +18,59 @@ Using the link below, you can download one example data set similar to the ones 
 
 Use [this link to access the Example Data Box folder](https://duke.box.com/s/ybwrhzg8f35s4vt46c0wyjw3v8w5kmbi) hosted by Dr. Soher at Duke. The folder has MRI and SI data files in NIfTI and NIfTI-MRS data formats, respectively. 
 
-Image data files provided in NIfTI format, (nx, ny, nz) array:
+**Notes.** Files that begin with prefix **mri_** are in NIfTI image file format, and those that begin with **mrs_** are in NIfTI-MRS file format.  All filenames are in lower case to make sorting easier across Windows/Linux machines :)
+
+Subdir **example_data** - Image data files provided in NIfTI format, (nx, ny, nz) array:
 - **mri_t1w_mpr.nii.gz** - T1w image stack 
 - **mri_b0_map.nii.gz** - B0 map image stack 
 - **mri_brain_mask.nii.gz** - Brain mask image stack 
 - Metabolite area ground truth maps (x18, one for each metabolite basis set)
-  - **mri_metabolite_result_naa.nii.gz**
-  - **mri_metabolite_result_tcho.nii.gz**
-  - **mri_metabolite_result_tcr.nii.gz**
-  - **mri_metabolite_result_lac.nii.gz**
+  - **mri_metab_result_naa.nii.gz**
+  - **mri_metab_result_tcho.nii.gz**
+  - **mri_metab_result_tcr.nii.gz**
+  - **mri_metab_result_lac.nii.gz**
   - etc.
 
-Spectral data files provided in NIfTI-MRS format, (nx, ny, nz, nt) array:
-- **mrs_fid_si_data.nii.gz** - k-space data for FID-SI data acquisition
+Subdir **example_data** - Spectral data files provided in NIfTI-MRS format array:
+- **mrs_fids_si_data.nii.gz** - k-space data for FID-SI data acquisition
+  - matrix = 64,64,32,384 (nx,ny,nz,nt)
   - TR/TE = 450ms/1ms
   - sweepwidth=1250khz
   - center frequency offset = -2.0 ppm
   - center frequencey = 127.8 MHz
-  - matrix = 64,64,32,384 (x,y,z,t)
   - FID-SI data was created using the T1w images, so it is co-localized with the various MRI image stacks
 - **mrs_fids_metabolites.nii.gz** - k-space data of ideal fitted metabolite signals 
 - **mrs_fids_nuisance.nii.gz** - k-space data of 'nuisance' signals
-- Metabolite basis files
-  - matrix = 1,1,1,12500 (nx,ny,nz,nt)
+
+Subdir **basis_metab_3T** - Metabolite basis files in NIfTI-MRS format
+  - matrix = 1,1,1,32768 (nx,ny,nz,nt)
+  - dwell_time = 8.0389e-05 sec
   - one file for each metabolite (so 18 files with metabolite abbreviation in filename)
     - **mrs_basis_naa.nii.gz**
     - **mrs_basis_tcr.nii.gz**
     - **mrs_basis_glu.nii.gz**
     - etc.
-  - note, that some metabolites have been 'split' into two parts for resonance groups at or above 3.9 ppm (Lac, PE, Cr) that may be affected by water suppression
+  - Note. Some metabolites have been 'split' into two parts for resonance groups at or above 3.9 ppm (Lac, PE, Cr) that may be affected by water suppression.
+  - Note. These bases signals need to be re-processed to the actual FID-SI acquisition sampling (dwell_time = 0.83 msec, TE = 1 ms)
+
+Subdir **basis_macromol_3T** - Macromolecule basis files in NIfTI-MRS format
+  - matrix = 1,1,1,32768 (nx,ny,nz,nt)
+  - dwell_time = 8.0389e-05 sec
+  - one file for each macromolecular signal contribution (so 9 files with filenames that indicate the PPM location of that peak)
+    - **mrs_mm_0_9.nii**
+    - **mrs_mm_1_21.nii**
+    - **mrs_mm_1_43.nii**
+    - etc.
+  - Note. These macromolecular bases signals need to be re-processed to the actual FID-SI acquisition sampling (dwell_time = 0.83 msec, TE = 1 ms)
 
 
-### Example Data Set Format 
+### Code Examples for Accessing the Data 
 
-As mentioned before, we are using NIfTI and NIfTI-MRS data formats to store our MRI and FID-SI data files, respectively.  
+The **code_examples_for_accessing_data** subdirectory contains the Matlab and Python example code. As mentioned before, we are using NIfTI and NIfTI-MRS data formats to store our MRI and FID-SI data files, respectively. 
+
+Subdir **matlab_general_example** contains two files that show how to load/save NIfTI-MRS data. The 'load_nifti_mrs.m' file will also display the spectrum for the central k-space data in the '~example_data\mrs_fids_si_data.nii.gz' file.
+
+Subdir **python_general_example** contains two files that show how to load/save NIfTI-MRS data. The 'load_nifti_mrs.py' file will also display the spectrum for the central k-space data in the '~example_data\mrs_fids_si_data.nii.gz' file.
 
 To help out folks unfamiliar with the NIfTI-MRS formats, we have included example Python and Matlab code that show how to access the FID-SI (NIfTI-MRS) data. [And, here is a link to the main reference site for NIfTI-MRS format](https://wtclarke.github.io/mrs_nifti_standard/index.html). 
 
