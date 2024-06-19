@@ -37,6 +37,7 @@ FID-SI data file parameters:
 - matrix = 64,64,32,512 (x,y,z,t)
 - FID-SI data was created using the T1w images, so it is co-localized with the various MRI image stacks 
 
+**Training data is currently available in .mat file format. Data in .nii file format will be available soon.**
 
 If you have trouble accessing the data, or other questions, please email us at **fittingchallenge2024@gmail.com**
 
