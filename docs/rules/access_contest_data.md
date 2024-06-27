@@ -38,7 +38,6 @@ Spectral data files provided in NIfTI-MRS format array:
   - All data formats have been co-registered
 - xxx_mrs_fids_metabolites.nii.gz - (x,t)-space data of ideal fitted metabolite signals after removal of macromolecular signals and nuisance signals
 - xxx_mrs_fids_nuisance.nii.gz - (x,t)-space data of ‘nuisance' signals
-- FID-MRSI data was created using the T1w images, so it is co-localized with the various MRI image stacks
 
 The same data are also provided in an MATLAB .mat file (xxx_all.mat)
 - **B0map** (64x64x32) - B0 map in Hz
