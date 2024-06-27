@@ -6,9 +6,8 @@ sort: 3
 
 ## Overview 
 
-The 2024 SI Data Fitting Challenge will test the ability of SI data processing and spectral analysis pipelines to create accurate metabolite maps from simulated SI data. The simulated data is based on real world segmented brain shapes and tissue contents. Variability in water, lipid and B0 field inhomogeneity have been included.
-
-High resolution FID-SI data sets have been sampled to lower resolution data sets that simulate more typical FID-SI data acquisitions. There are 24 simulated data sets that are included in the Challenge to accomodate various forms of fitting, including those that need training data sets. However, only a subset of those data sets will be scored for the final results.
+The 2024 SI Data Fitting Challenge will test the ability of SI data processing and spectral analysis pipelines to create accurate metabolite maps from simulated MRSI data contaminated by noise, residual water signals, and unsuppressed lipid signals. In order to accommodate various forms of fitting, including machine learning-based methods that need labeled training data, the Challenge includes 24 training data sets, each consisting of noise and nuisance signal
+contaminated FID-MRSI data, anatomical structural image, and B0 inhomogeneity map along with the ground truth of the metabolite concentration maps, metabolite signals (after removal of macromolecular signals) and nuisance signals (residual water and unsuppressed lipid signals). Separate testing data that have slightly different spectral artifacts will be released in July for evaluation and comparison.
 
 ### 1. Basic Outline of the Data Sets
 
@@ -36,7 +35,7 @@ Spectral data files provided in NIfTI-MRS format array:
   - TR/TE = 450ms/1.66 ms
   - dwell time = 0.83 ms
   - center frequency = 127.7 MHz
-  - FID-MRSI data was created using the T1w images, so it is co-localized with the various MRI image stacks
+  - All data formats have been co-registered
 - xxx_mrs_fids_metabolites.nii.gz - (x,t)-space data of ideal fitted metabolite signals after removal of macromolecular signals and nuisance signals
 - xxx_mrs_fids_nuisance.nii.gz - (x,t)-space data of ‘nuisance' signals
 - FID-MRSI data was created using the T1w images, so it is co-localized with the various MRI image stacks
