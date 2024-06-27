@@ -6,9 +6,8 @@ sort: 1
 
 ## Overview 
 
-The 2024 SI Data Fitting Challenge will test the ability of SI data processing and spectral analysis pipelines to create accurate metabolite maps from simulated SI data. The simulated data is based on real world segmented brain shapes and tissue contents. Variability in water, lipid and B0 field inhomogeneity have been included.
-
-High resolution FID-SI data sets have been sampled to lower resolution data sets that simulate more typical FID-SI data acquisitions. There are 24 simulated data sets that are included in the Challenge to accomodate various forms of fitting, including those that need training data sets. However, only a subset of those data sets will be scored for the final results.
+The 2024 SI Data Fitting Challenge will test the ability of SI data processing and spectral analysis pipelines to create accurate metabolite maps from simulated MRSI data contaminated by noise, residual water signals, and unsuppressed lipid signals. In order to accommodate various forms of fitting, including machine learning-based methods that need labeled training data, the Challenge includes 24 training data sets, each consisting of noise and nuisance signal
+contaminated FID-MRSI data, anatomical structural image, and B0 inhomogeneity map along with the ground truth of the metabolite concentration maps, metabolite signals (after removal of macromolecular signals) and nuisance signals (residual water and unsuppressed lipid signals). Separate testing data that have slightly different spectral artifacts will be released in July for evaluation and comparison.
 
 ### Step 0 - Feel Free to Browse the Data
 
@@ -31,7 +30,7 @@ To allow us to register your (and/or your team) in the competition, send us emai
 
 ### Step 3 - Ongoing Reminders, Questions and Hysterical Rejoinder
 
-We may occasionally email participants with any ongoing updates to the data or rules.
+We may occasionally email participants with any ongoing updates to the data or rules. Please do not forget to register so that you do not miss any important information.
 
 We will also update the [FAQ Page](faq_page.md) with any relevant info/questions.
 
