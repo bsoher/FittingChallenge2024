@@ -6,9 +6,13 @@ sort: 1
 
 ## Overview 
 
-The 2024 SI Data Fitting Challenge will test the ability of SI data processing and spectral analysis pipelines to create accurate metabolite maps from simulated SI data. The simulated data is based on real world segmented brain shapes and tissue contents. Variability in water, lipid and B0 field inhomogeneity have been included. 
+The 2024 SI Data Fitting Challenge will test the ability of MRSI data processing and spectral analysis pipelines to create accurate metabolite maps from simulated MRSI data contaminated by noise, residual water signals, and unsuppressed lipid signals:
+- The metabolite signals were created using spectral basis functions obtained by quantum mechanics simulation for an FID-MRSI acquisition at 3T. Macromolecular signals generated from in vivo measurement were also included.
+- The water signals were created using Bloch equation simulation to simulate residual water signals after WET water suppression with one frequency-selective saturation pulse (50 Hz bandwidth).
+- The lipid signals were created using high-resolution lipid signals acquired from in vivo experiments without any suppression pulses.
+- The spatial distribution of metabolite, water, and lipid signals was simulated based on anatomical structural images and B0 inhomogeneity maps from in vivo experiments at 3T as well as literature values.
 
-High resolution FID-SI data sets have been sampled to lower resolution data sets that simulate more typical FID-SI data acquisitions. There are 24 simulated data sets that are included in the Challenge to accomodate various forms of fitting, including those that need training data sets. However, only a subset of those data sets will be scored for the final results. 
+The Challenge includes 24 training data sets, each consisting of noise and nuisance signal contaminated FID-MRSI data, anatomical structural image, and B0 inhomogeneity map along with the ground truth of the metabolite concentration maps, metabolite signals (after removal of macromolecular signals) and nuisance signals (residual water and unsuppressed lipid signals). Separate testing data that have slightly different spectral artifacts will be released in July for evaluation and comparison.
 
 ### Step 0 - Feel Free to Browse the Data
 
@@ -25,8 +29,9 @@ To allow us to register your (and/or your team) in the competition, send us emai
 
 ### Step 2 - What you get next ... 
 
-- We will send you a link to a Box Folder (hosted by Duke University) that you can use for uploading results. Only you/your team will have access to that folder.
-- We will also send you a 'Unique ID' that you should use to identify yourself if you email questions and your submitted results when you upload them
+- We will give you access to a Box Folder (hosted by Duke University) that you can use for uploading results. Only you/your team will have access to that folder.
+- We will send you a link to download the training data and another one for the testing data.
+- We will also send you a 'Unique ID' that you should use to identify yourself if you email questions and your submitted results when you upload them.
 
 ### Step 3 - Ongoing Reminders, Questions and Hysterical Rejoinder
 
