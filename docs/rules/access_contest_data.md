@@ -59,7 +59,10 @@ The .mat file includes the following additional information
 
 Note that in the context of this Challenge, the area is defined as the following:
 
-    ```math s(n\delta t) = \sum_{m=1}^M c_m g_m(n\delta t), n= 2, ..., 384 ```,
+```math
+s(n\delta t) = \sum_{m=1}^M c_m g_m(n\delta t), n= 2, ..., 384
+```
+
 where is the time-domain signal, is the area of the m-th metabolite or macromolecular signal, denotes a signal decay function, and is the temporal basis function of the m-th metabolite or macromolecular signal stored in Vt and VtMM.
 
 If you have trouble accessing the data, or other questions, please email us at **fittingchallenge2024@gmail.com**
