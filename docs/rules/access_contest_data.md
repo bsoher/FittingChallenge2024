@@ -61,7 +61,7 @@ Note that in the context of this Challenge, the area is defined as the following
 
 $$s(n\delta t) = \sum_{m=1}^M c_m g_m(n\delta t), n= 2, ..., 384$$
 
-where $s(n\delta t)$ is the time-domain signal, $c_m$ is the area of the m-th metabolite or macromolecular signal, $\delta t$ denotes a signal decay function, and $g_m$ is the temporal basis function of the m-th metabolite or macromolecular signal stored in Vt and VtMM.
+where $`s(n\delta t)`$ is the time-domain signal, $`c_m`$ is the area of the m-th metabolite or macromolecular signal, $`\delta t`$ denotes a signal decay function, and $`g_m`$ is the temporal basis function of the m-th metabolite or macromolecular signal stored in Vt and VtMM.
 
 If you have trouble accessing the data, or other questions, please email us at **fittingchallenge2024@gmail.com**
 
