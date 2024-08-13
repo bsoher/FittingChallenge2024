@@ -41,7 +41,7 @@ Image data files provided in NIfTI format, (nx, ny, nz) array:
   - xxx_mrs_metab_result_lac.nii.gz
  
 Spectral data files provided in NIfTI-MRS format array:
-- xxx_mrs_fids_si_data.nii_v2.gz – (x,t)-space data for FID-MRSI data acquisition with the following parameters:
+- xxx_mrs_fids_si_data.nii_v2.gz – (x,t)-space data for FID-MRSI data, which contains residual water signals, unsuppressed lipid signals, metabolite signals (along with macromolecular signals), and noise with the following acquisition parameters:
   - matrix = 64,64,32,384 (nx,ny,nz,nt)
   - TR/TE = 450ms/1.66 ms
   - dwell time = 0.83 ms
