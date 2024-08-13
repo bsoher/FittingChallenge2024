@@ -6,12 +6,23 @@ sort: 2
 
 ## Overview 
 
-The 2024 SI Data Fitting Challenge will test the ability of SI data processing and spectral analysis pipelines to create accurate metabolite maps from simulated MRSI data contaminated by noise, residual water signals, and unsuppressed lipid signals. In order to accommodate various forms of fitting, including machine learning-based methods that need labeled training data, the Challenge includes 24 training data sets, each consisting of noise and nuisance signal
-contaminated FID-MRSI data, anatomical structural image, and B0 inhomogeneity map along with the ground truth of the metabolite concentration maps, metabolite signals (after removal of macromolecular signals) and nuisance signals (residual water and unsuppressed lipid signals). Separate testing data that have slightly different spectral artifacts will be released in July for evaluation and comparison.
+The 2024 MRSI Data Processing and Quantitation Challenge will test the ability of data processing and spectral analysis pipelines to create accurate metabolite maps from a group of FID-MRSI data sets simulated using in vivo experimental data. The Challenge contains two sub-challenges: 
+- **Sub-Challenge 1**: Perform nuisance signal removal and spectral quantification on (x,t)-space MRSI data contaminated by noise, baseline signals, spectral distortions, residual water signals, and unsuppressed lipid signals.
+- **Sub-Challenge 2**: Perform spectral quantification on (x,t)-space MRSI data contaminated by noise, baseline signals, and spectral distortions.
+
+Interested groups are encouraged to participate in **either or both** of the challenges. 
+
+**Note. You do NOT have to be attending the ISMRM MRS Workshop in October to participate in this challenge.**
 
 ### What are We Offering Here
 
-Using the link below, you can download one example data set similar to the ones that will be provided in the Fitting Challenge. This gives you a chance to understand what the scale and complexity of the data processing and analysis might look like.
+Using the link below, you can download one example data set similar to the ones that will be provided in the 2024 MRSI Data Processing and Quantitation Challenge. This gives you a chance to understand what the scale and complexity of the data processing and analysis might look like. The example dataset consists of contaminated FID-MRSI data, anatomical structural image, and B0 inhomogeneity map along with the ground truth of the metabolite concentration maps, metabolite signals (after removal of macromolecular signals) and nuisance signals (residual water and unsuppressed lipid signals). More specifically, the FID-MRSI data was produced as follows:
+-	The metabolite signals were created using spectral basis functions obtained by quantum mechanics simulation for an FID-MRSI acquisition at 3T. Macromolecular signals generated from in vivo measurement were also included. 
+-	The water signals were created using Bloch equation simulation to simulate residual water signals after WET water suppression with one frequency-selective saturation pulse (50 Hz bandwidth).
+-	The lipid signals were created using high-resolution lipid signals acquired from in vivo experiments without any suppression pulses.
+-	The spatial distribution of metabolite, water, and lipid signals was simulated based on anatomical structural images and B0 inhomogeneity maps from in vivo experiments at 3T as well as literature values.
+
+**Note that the water and lipid signals involved in this challenge were simulated to mimic situations in an in vivo FID-MRSI scan with short TR and TE for improved data acquisition efficiency and thus might appear stronger than a normal MRSI experiment.**
 
 ### Example Data Set Description
 
@@ -77,5 +88,3 @@ The load_nifti_mrs.py file contain comments to explain the method. It requires t
 The load_nifti_mrs.m file contain comments to explain the method. It requires the following library to use: [https://github.com/xiangruili/dicm2nii](https://github.com/xiangruili/dicm2nii)  
 
 If you have trouble accessing the data, or other questions, please email us at **fittingchallenge2024@gmail.com**
-
-
