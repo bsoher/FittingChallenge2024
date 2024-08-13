@@ -28,7 +28,7 @@ Separate testing data that have slightly different spectral artifacts have been 
 
 ### 2. Training Data Access
 
-Box folder links will be emailed to each Team as data is released. As with the Example Data, the Training and Test data folders will contain subdirectories with the MRI/FID-MRSI data in NIfTI and NIfTI-MRS formats as well as MATLAB .mat format.
+Box folder links will be emailed to each Team as data is released. As with the Example Data, the Training data folders will contain subdirectories with the MRI/FID-MRSI data in NIfTI and NIfTI-MRS formats as well as MATLAB .mat format.
 
 Image data files provided in NIfTI format, (nx, ny, nz) array:
 - xxx_mri_t1w_mpr.nii.gz - T1w image stack
