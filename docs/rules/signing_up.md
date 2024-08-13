@@ -6,8 +6,13 @@ sort: 1
 
 ## Overview 
 
-The 2024 SI Data Fitting Challenge will test the ability of SI data processing and spectral analysis pipelines to create accurate metabolite maps from simulated MRSI data contaminated by noise, residual water signals, and unsuppressed lipid signals. In order to accommodate various forms of fitting, including machine learning-based methods that need labeled training data, the Challenge includes 24 training data sets, each consisting of noise and nuisance signal
-contaminated FID-MRSI data, anatomical structural image, and B0 inhomogeneity map along with the ground truth of the metabolite concentration maps, metabolite signals (after removal of macromolecular signals) and nuisance signals (residual water and unsuppressed lipid signals). Separate testing data that have slightly different spectral artifacts will be released in July for evaluation and comparison.
+The 2024 MRSI Data Processing and Quantitation Challenge will test the ability of data processing and spectral analysis pipelines to create accurate metabolite maps from a group of FID-MRSI data sets simulated using in vivo experimental data. The Challenge contains two sub-challenges: 
+- **Sub-Challenge 1**: Perform nuisance signal removal and spectral quantification on (x,t)-space MRSI data contaminated by noise, baseline signals, spectral distortions, residual water signals, and unsuppressed lipid signals.
+- **Sub-Challenge 2**: Perform spectral quantification on (x,t)-space MRSI data contaminated by noise, baseline signals, and spectral distortions.
+
+Interested groups are encouraged to participate in **either or both** of the challenges. 
+
+**Note. You do NOT have to be attending the ISMRM MRS Workshop in October to participate in this challenge.**
 
 ### Step 0 - Feel Free to Browse the Data
 
