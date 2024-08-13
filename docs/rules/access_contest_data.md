@@ -55,7 +55,7 @@ The same data are also provided in an MATLAB .mat file (xxx_all.mat)
 - **Iref** (64x64x32) - T1w image at the resolution of the metabolite maps
 - **brainMask** (64x64x32) - Brain mask
 - **metaMap** (64x64x32x16) - Metabolite area ground truth maps of the following metabolites, respectively: 'Asp'; 'GABA'; 'Gln'; 'Glu'; 'Lac'; 'Lac41'; 'NAA'; 'NAAG'; 'PE'; ';PE40'; 'Tau'; 'mIns'; 'sIno'; 'tCho'; 'tCr'; 'tCr39';
-- **xtAll** (64x64x32x384) - (x,t)-space data for FID-MRSI data
+- **xtAll** (64x64x32x384) - (x,t)-space data for FID-MRSI data, which contains residual water signals, unsuppressed lipid signals, metabolite signals (along with macromolecular signals), and noise.
 - **xtMeta** (64x64x32x384) - (x,t)-space data of ideal fitted metabolite signals after removal of macromolecular signals and nuisance signals
 - **xtNuisance** (64x64x32x384) - (x,t)-space data of ground truth ‘nuisance' signals
 
