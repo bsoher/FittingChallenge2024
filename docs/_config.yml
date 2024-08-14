@@ -2,6 +2,8 @@ title: MRSI Data Processing Challenge 2024
 lang: en
 description: How to participate, rules, and other useful information!
 
+remote_theme: rundocs/jekyll-rtd-theme
+
 readme_index:
   with_frontmatter: true
 
