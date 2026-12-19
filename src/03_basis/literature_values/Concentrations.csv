@@ -1,0 +1,79 @@
+Metabolite,Tissue,Unit,Mean,Std
+Asp,GM,[ratio tCr],0.36,0.02
+Asp,GM,[IU],2.67,0.6
+Asp,GM,[mM],3.08,0.62
+Asp,WM,[ratio tCr],,
+Asp,WM,[IU],2.07,0.34
+Asp,WM,[mM],2.07,0.34
+GABA,GM,[ratio tCr],0.2,0.03
+GABA,GM,[IU],1.88,0.08
+GABA,GM,[mM],0.94,0.05
+GABA,WM,[ratio tCr],0.07,0.02
+GABA,WM,[IU],1.16,0.19
+GABA,WM,[mM],0.75,0.13
+Gln,GM,[ratio tCr],0.29,0.02
+Gln,GM,[IU],2.09,0.18
+Gln,GM,[mM],2.35,0.29
+Gln,WM,[ratio tCr],0.41,0.98
+Gln,WM,[IU],1.75,0.3
+Gln,WM,[mM],1.32,0.44
+Glu,GM,[ratio tCr],1.23,0.03
+Glu,GM,[IU],8.39,0.55
+Glu,GM,[mM],9.21,0.54
+Glu,WM,[ratio tCr],1.16,0.05
+Glu,WM,[IU],8.23,0.86
+Glu,WM,[mM],6.99,0.56
+Lac,GM,[ratio tCr],,
+Lac,GM,[IU],1.77,0.77
+Lac,GM,[mM],1.77,0.77
+Lac,WM,[ratio tCr],,
+Lac,WM,[IU],,
+Lac,WM,[mM],,
+NAA,GM,[ratio tCr],1.52,0.05
+NAA,GM,[IU],7.77,0.71
+NAA,GM,[mM],9.55,0.78
+NAA,WM,[ratio tCr],1.81,0.1
+NAA,WM,[IU],7.76,0.92
+NAA,WM,[mM],9.11,1.01
+NAAG,GM,[ratio tCr],,
+NAAG,GM,[IU],0.7,0.19
+NAAG,GM,[mM],1.17,0.37
+NAAG,WM,[ratio tCr],,
+NAAG,WM,[IU],1.54,0.42
+NAAG,WM,[mM],,
+PE,GM,[ratio tCr],,
+PE,GM,[IU],2.12,0.21
+PE,GM,[mM],2.12,0.21
+PE,WM,[ratio tCr],,
+PE,WM,[IU],,
+PE,WM,[mM],,
+Tau,GM,[ratio tCr],,
+Tau,GM,[IU],1.78,0.15
+Tau,GM,[mM],1.93,0.12
+Tau,WM,[ratio tCr],,
+Tau,WM,[IU],1.74,0.5
+Tau,WM,[mM],1.74,0.5
+mI,GM,[ratio tCr],0.73,0.02
+mI,GM,[IU],4.86,0.27
+mI,GM,[mM],5.78,0.28
+mI,WM,[ratio tCr],0.75,0.03
+mI,WM,[IU],5.42,0.63
+mI,WM,[mM],5.36,0.49
+sI,GM,[ratio tCr],,
+sI,GM,[IU],0.43,0.14
+sI,GM,[mM],0.43,0.14
+sI,WM,[ratio tCr],,
+sI,WM,[IU],0.57,0.17
+sI,WM,[mM],0.57,0.17
+tCho,GM,[ratio tCr],0.36,0.04
+tCho,GM,[IU],1.57,0.17
+tCho,GM,[mM],1.71,0.15
+tCho,WM,[ratio tCr],0.53,0.05
+tCho,WM,[IU],1.69,0.26
+tCho,WM,[mM],1.59,0.21
+tCr,GM,[ratio tCr],,
+tCr,GM,[IU],9.83,0.71
+tCr,GM,[mM],7.85,0.38
+tCr,WM,[ratio tCr],,
+tCr,WM,[IU],8.65,1.07
+tCr,WM,[mM],7.75,0.82

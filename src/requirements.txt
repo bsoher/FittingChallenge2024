@@ -1,0 +1,9 @@
+# Python packages for examples/, evaluation/, basis_sets/ and 07_export/
+numpy
+scipy
+h5py
+nibabel
+matplotlib
+nifti-mrs      # 07_export only
+pandas         # 03_basis/literature_values only
+openpyxl       # 03_basis/literature_values only
