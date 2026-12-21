@@ -346,10 +346,10 @@ that precedes the simulation (see `Notes.txt` there for the list of substeps):
 
 `dep/` holds the helper functions these scripts call, and `DataAndResults/` the
 small result files. The scripts are included as they were used, for
-documentation. Substeps 1 to 4 and 8 have no code here. The larger inputs (the
-jMRUI text files, the LCModel basis sets, and the in vivo data) and the fitted
-volunteer maps that substep 9 reads (`DataAndResults/MMData_v2.mat`) are not
-included, so substeps 6, 7 and 9 cannot be rerun from this repository.
+documentation. Substeps 1 to 4 and 8 have no code here, and the larger inputs
+(the jMRUI text files, the LCModel basis sets, and the in vivo data) are not
+included, so substeps 6 and 7 cannot be rerun from this repository. The fitted
+volunteer maps that substep 9 reads are in `DataAndResults/MMData_v2.mat`.
 
 ## Licence
 
