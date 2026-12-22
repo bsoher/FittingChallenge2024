@@ -27,7 +27,7 @@ def create_concs_df(data_conc, tissues=['GM', 'WM'], units=['[ratio tCr]', '[IU]
 
         # Calculate the weighted mean and std
         if len(df) == 0:
-            conc_mean, conc_std = np.NaN, np.NaN
+            conc_mean, conc_std = np.nan, np.nan
         elif len(df) == 1:
             conc_mean = df[f'{unit} mean'].values[0]
             conc_std = df[f'{unit} std'].values[0]
@@ -61,7 +61,7 @@ def create_t2_df(data_t2, tissues=['GM', 'WM']):
 
         # Calculate the weighted mean and std
         if len(df) == 0:
-            t2_mean, t2_std = np.NaN, np.NaN
+            t2_mean, t2_std = np.nan, np.nan
         elif len(df) == 1:
             t2_mean = df['T2 mean (ms)'].values[0]
             t2_std = df['T2 std (ms)'].values[0]

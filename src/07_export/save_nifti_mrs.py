@@ -3,6 +3,11 @@ This file converts the data simulated for the 2024 Fitting Challenge from Matlab
 to NIfTI-MRS. It exports the T1 anatomical images, B0 field map, a segmentation mask,
 metabolite maps, metabolite FIDs, nuisance FIDs, and the final FIDs.
 
+The anatomical images, the field map, the brain mask and the 16 metabolite maps
+written here are the ones of the release. The NIfTI-MRS signal files of the
+release were written with save_mrsi_nifti.py; the signal files written here
+have a different orientation and header.
+
 Dr. Brian Soher & Ing, John LaMaster, 2024
 
 EXAMPLE USAGE:
@@ -360,8 +365,8 @@ if __name__=='__main__':
         assert(os.path.exists(pth))
         if pth.endswith('_all.mat'):
             print('pth: ',pth)
-            base, ext = os.path.splitext(pth)
-            savedir = os.path.join(basedir, base)
+            # output folder next to the .mat file and named like it
+            savedir = os.path.splitext(os.path.abspath(pth))[0]
             os.makedirs(savedir, exist_ok=True)
             
             # print('pth: ',pth) 
@@ -385,12 +390,14 @@ if __name__=='__main__':
                 # What do I want? Up/Down horizontal, AtP saggital, coronal
                 # save_nifti(file[name], os.path.join(savedir,fname))
             
-            # Metabolite maps
-            mets = ['Asp', 'GABA', 'Gln', 'Glu', 'Lac', 'NAA', 'NAAG', 'PE', 'Tau', 'mIns', 'sIno', 'tCho', 'tCr', 'tCr39'];
+            # Metabolite maps: the 16 maps of metaMap in their order, in the
+            # orientation of the anatomical images above
+            mets = ['Asp', 'GABA', 'Gln', 'Glu', 'Lac', 'Lac41', 'NAA', 'NAAG', 'PE', 'PE40', 'Tau', 'mIns', 'sIno', 'tCho', 'tCr', 'tCr39'];
             fieldnames = 'metaMap'
             output_names = 'mrs_metab_result_'
             for i, met  in enumerate(mets):
-                save_nifti(np.flip(file[fieldnames][...,i],axis=2), os.path.join(savedir,output_names+mets[i].lower()))
+                img = np.flip(np.transpose(np.flip(file[fieldnames][...,i],axis=2), axes=[1, 0, 2]), axis=1)
+                save_nifti(img, os.path.join(savedir,output_names+mets[i].lower()))
 
             fieldnames = ['xtMeta', 'xtNuisance', 'xtAll']
             output_names = ['mrs_fids_metabolites', 'mrs_fids_nuisance', 'mrs_fids_si_data']

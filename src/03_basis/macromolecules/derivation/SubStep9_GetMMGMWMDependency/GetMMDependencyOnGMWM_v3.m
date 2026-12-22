@@ -144,7 +144,7 @@ clearvars;
 
 %% Load Data Instead of Reading it with Above Code
 
-load('DataAndResults/MMData_v2.mat','InData');
+load('../DataAndResults/MMData_v2.mat','InData');
 
 
 %% Calc & Apply QA Mask

@@ -255,11 +255,18 @@ which the metabolite concentrations and relaxation times were chosen.
 Run `check_setup.m` in MATLAB first. It lists which input files, toolboxes and
 subjects are in place and where each missing item comes from.
 
-Requirements: MATLAB (developed with R2023) with the Image Processing Toolbox
-and the Parallel Computing Toolbox; SPM8 in `util/spm8/` and the NIfTI toolbox
-(`load_nii`, `make_ana`) for stage 1; ANTs for stage 5; Python with
-`nifti-mrs` for stage 7; and the structural 3 T data of the HCP (S1200
-release), obtained from the HCP under its data use terms.
+Requirements: MATLAB (developed with R2023, also run with R2025a) with the
+Image Processing Toolbox and the Parallel Computing Toolbox; SPM8 (revision
+4667 was used) in `util/spm8/` and the NIfTI toolbox (`load_nii`, `make_ana`)
+for stage 1; ANTs for stage 5; Python with `nifti-mrs` for stage 7; and the
+structural 3 T data of the HCP (S1200 release), obtained from the HCP under
+its data use terms.
+
+SPM8 has no compiled files for MATLAB on Apple Silicon. There, its MEX files
+have to be compiled from `src/` and `toolbox/DARTEL/` with
+`mex -compatibleArrayDims` (the DARTEL files also with
+`CFLAGS='$CFLAGS -std=gnu89'`), and `MACA64` has to be added to the list of
+platforms in `spm_platform.m`.
 
 Data layout (`setPath.m` defines the folders):
 
@@ -292,11 +299,20 @@ Data layout (`setPath.m` defines the folders):
 Stages 2 to 4 only need to be rerun if the pulses, the basis functions or the
 lipid reference are changed; their outputs are in `common/` or on Zenodo.
 
-A regenerated dataset is statistically equivalent to the released one, not
-identical to it: noise, the relaxation-time perturbations of the water model
-and the Gaussian lineshape parameter are random draws whose seeds were not
-stored, and the T1-weighted image of the lipid measurement on Zenodo is
-defaced, whereas the original registration used it before defacing.
+A regenerated dataset is not identical to the released one in its lipid
+signal. The random draws (noise, the relaxation-time perturbations of the
+water model and the Gaussian lineshape parameter) come from MATLAB's default
+random stream and are reproduced when `run_synthesis.m` is run for one subject
+in a new MATLAB session: for `Sub5`, the metabolite, macromolecular, water and
+noise signals, the field map and the masks were identical to the released data
+to numerical precision (relative difference about 1e-14). The lipid signal
+depends on the registration of stage 5, which is not repeatable bit for bit
+(ANTs is run without a fixed random seed, and its version may differ). For
+`Sub5`, the regenerated lipid signal had the same distribution as the released
+one (correlation of the magnitude images 0.99, total signal 0.99, correlation
+of the summed spectra 0.9997) but differed by 20 to 25 % voxel by voxel. In
+addition, the T1-weighted image of the lipid measurement on Zenodo is defaced,
+whereas the original registration used it before defacing.
 
 ### What cannot be regenerated from this repository
 
@@ -305,30 +321,45 @@ defaced, whereas the original registration used it before defacing.
 - The baselines of the testing data: the MRS-Sim call is not part of this
   code (parameters under "Signal model"). The baseline signals themselves are
   in the ground-truth files.
-- Stage 2 needs the pulse-design functions `rfslr` (SLR design) and `rab`
-  (composition of two rotations given by their Cayley-Klein parameters), and
-  stage 4 needs the raw in vivo data and the functions `nsRm3D`, `mpocs3d`
-  and `gen_osz_coords`. These scripts are included as documentation of how
-  the files in `common/` and on Zenodo were made.
+- The pulse design of stage 2 (`test_SLR.m`) needs the functions `rfslr` (SLR
+  design) and `rab` (composition of two rotations given by their Cayley-Klein
+  parameters), and stage 4 needs the raw in vivo data and the functions
+  `nsRm3D`, `mpocs3d` and `gen_osz_coords`. These scripts are included as
+  documentation of how the files in `common/` and on Zenodo were made. The
+  second script of stage 2, `test_water_WET1.m`, runs with the stored pulse
+  profile `common/slr40_8k.mat`.
 
 ### What was checked
 
 The scripts are the ones that were used, cleaned for release: one shared path
 setup, one table of settings, and the per-partition copies of the synthesis
-functions merged. The following was verified after the clean-up:
+functions merged. The following was verified after the clean-up, with MATLAB
+R2025a, SPM8 revision 4667 and ANTs 2.6.5:
 
-- the metabolite and macromolecular model reproduces the released signals to
-  numerical precision (`examples/forward_model.py`);
+- stage 1, run for one HCP subject (100610) and compared with the original
+  segmentation output: T1-weighted image and field maps identical, tissue
+  class different in 7 of 26 million voxels (SPM8 compiled anew);
+- stage 2: `test_water_WET1.m` regenerates `wet1_suppression.mat` exactly;
 - stage 3 regenerates `common/meta_mm_basis.mat` (differences below 1e-13);
+- stages 5 and 6, run for `Sub5` and compared with the released data: all
+  signals except the lipid signal identical to numerical precision (see
+  "Regenerating the data");
 - the assembly function gives the expected sum, noise level and output
   variables for all three partitions on small synthetic inputs;
-- `07_export/save_mrsi_nifti.py` reproduces the released NIfTI-MRS data
-  exactly, and `basis_sets/export_basis.py` the released basis functions;
+- stage 7: `save_mrsi_nifti.py` reproduces the released NIfTI-MRS data, and
+  `save_nifti_mrs.py` the released anatomical image, field map, brain mask
+  and 16 metabolite maps;
+- `basis_sets/export_basis.py` reproduces the released basis functions;
+- the metabolite and macromolecular model reproduces the released signals to
+  numerical precision (`examples/forward_model.py`);
 - the evaluation script returns zero error for the ground truth scored
-  against itself.
+  against itself;
+- substeps 5 and 9 of the derivation of the macromolecular components
+  reproduce the stored linewidths and ratios.
 
-Stages 1, 2, 4 and 5 and the lipid and water functions of stage 6 were not
-rerun after the clean-up, because they need inputs or libraries listed above.
+Not rerun: `test_SLR.m` of stage 2 and stage 4 (functions and data listed
+above), and stage 6 for a testing dataset with its baseline input file, which
+is not part of this code.
 
 ## Derivation of the macromolecular components
 
