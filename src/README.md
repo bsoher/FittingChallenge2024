@@ -33,19 +33,9 @@ The first five need only Python and a downloaded dataset:
 
 `quickstart.py` lists the variables of a `.mat` file and writes a figure with
 the anatomical reference, the spectrum of one voxel and its ground-truth
-components.
-
-`forward_model.py` rebuilds the metabolite and macromolecular signals of
-single voxels from the signal model and compares them with the ground truth.
-It reproduces the released signals to numerical precision:
-
-    TestSub2_all_truth.mat: 200 brain voxels
-      metabolite signal      relative difference to xtMeta: median 2.9e-16, max 5.4e-16
-      macromolecular signal  relative difference to xtMM:   median 4.7e-16, max 1.0e-15
-      fitted Gaussian parameter a: 129.8 +/- 5.1 x 1e-4 s^2 (model: 130 +/- 5)
-
-It is the shortest complete statement of the model and a good place to start
-when a fit does not behave as expected.
+components. `forward_model.py` rebuilds the metabolite and macromolecular
+signals of single voxels from the signal model and reproduces the released
+signals to numerical precision (relative difference about 1e-15).
 
 ## Things to know before using the data
 
@@ -90,9 +80,9 @@ error and the mean absolute error per metabolite:
 
     python evaluation/evaluate.py <dataset folder or *_all.mat> <submission folder> [--mask brain] [--csv results.csv]
 
-The submission folder holds one NIfTI map per metabolite, named
-`*_<metabolite>.nii.gz`, on the 64 x 64 x 32 grid and in the orientation of
-the released NIfTI maps.
+The submission folder is the folder with your own fitted maps: one NIfTI map
+per metabolite, named `*_<metabolite>.nii.gz`, on the 64 x 64 x 32 grid and in
+the orientation of the released NIfTI maps.
 
 ## Basis sets
 
@@ -105,32 +95,27 @@ BasiC basis-set converter (`--basic <folder>`).
 
 ## Signal model
 
-Constants are given as they appear in the code.
+The signal model is described in the paper. The functions in `06_synthesis/`
+are what generated the data and are the reference for every constant;
+`examples/forward_model.py` shows the metabolite and macromolecular model for
+single voxels. Below are the details of the code that are useful to know when
+working with it.
 
-**Grid and timing.** Signals are built on 128 x 128 x 64 (water, lipid) and
-64 x 64 x 32 (metabolites, macromolecules) with 386 time points at a dwell
-time of 0.83 ms; TR is 450 ms. The high-resolution signals are truncated in
-k-space to 64 x 64 x 32 before summation, and the first two time points are
-dropped, which leaves 384 points. The voxel size is 2.8 x 3.5 x 4.0 mm.
-
-**Metabolites** (`f_mrsi_sim_meta_all.m`). Sixteen basis functions; the
-concentrations and T2 values of gray and white matter are listed at the top of
-the function, T1 is 1300 ms for all metabolites. Each voxel signal is weighted
-with the gray- and white-matter fractions and the steady-state factor of the
-slab excitation profile, and then multiplied with
+**Lineshape** (`f_mrsi_sim_meta_all.m`). The metabolite and macromolecular
+signals of a voxel are multiplied with
 
     exp(i 2 pi B0 t) . exp(-t / T2') . exp(-t^2 / a)
 
 with T2' = (150 - 12.5 |grad B0|) ms, limited to at least 20 ms, where the
 gradient is taken in Hz per voxel on the 64 x 64 x 32 grid, and
 a = (130 + 5 n) x 10^-4 s^2 with n drawn from a standard normal distribution
-for every voxel.
+for every voxel. The water signal gets the same T2' term on the
+128 x 128 x 64 grid.
 
 **Macromolecules** (same function). Nine components, T1 = 250 ms, with the
 amplitudes below relative to the concentration of the creatine basis function
-at 3.9 ppm in the same tissue (6.9 mM in gray matter, 5.5 mM in white matter).
-They receive the same lineshape factor as the metabolites and an additional
-decay exp(-t / 30 ms).
+at 3.9 ppm in the same tissue (6.9 mM in gray matter, 5.5 mM in white matter),
+and an additional decay exp(-t / 30 ms).
 
 | Component | Gray matter | White matter |
 |---|---|---|
@@ -144,16 +129,6 @@ decay exp(-t / 30 ms).
 | MM 3.21 | 0.4 x 0.20234 | 0.4 x 0.22049 |
 | MM 3.77 | 0.4 x 0.33077 | 0.4 x 0.33268 |
 
-**Water** (`f_mrsi_sim_water_all.m`). Four compartments (gray matter, white
-matter, CSF, soft tissue) with water content 80, 70, 100 and 85 % of 55.2 M,
-T2 of 110, 80, 1800 and 60 ms (standard deviation 5 ms, drawn per voxel), and
-T1 of 1330, 830, 4500 and 1200 ms, drawn per voxel from the neighbouring
-entries of the look-up table (2, 2, 40 and 10 entries to either side). The
-residual longitudinal magnetization after WET is read from the look-up table
-for the B0 offset, T1 and slab position of the voxel. The same T2' term as
-above is applied, on the 128 x 128 x 64 grid. Only the suppressed water signal
-is stored.
-
 **Lipid** (`f_mrsi_sim_lipid_all.m`). The lipid signal is a measured in vivo
 signal, not a model. The registered lipid reference is rotated with the
 subject, set to zero inside the brain, aligned slice by slice to the
@@ -166,26 +141,14 @@ high spatial resolution with a projection-onto-convex-sets step) for
 `TestSub5`, there with `lipid_r` = 1/7. The references were acquired with
 informed consent, which includes the public release of the data.
 
-**B0 map.** The field map of the subject is rotated and cut like the
-anatomical image and converted to Hz. Its mean over the brain is subtracted
-and the offset `df` is added. In the code the brain mask of slices 13 to 52 is
-applied to slices 1 to 40 of the map for this mean, so the B0 map is centred
-on the lower part of the slab.
+**B0 map.** The mean of the field map over the brain is subtracted and the
+offset `df` is added. In the code the brain mask of slices 13 to 52 is applied
+to slices 1 to 40 of the map for this mean, so the B0 map is centred on the
+lower part of the slab.
 
-**Baseline** (testing data only). Generated outside this code with MRS-Sim as
-a bounded, smoothed random walk in the spectral domain, drawn independently
-for every voxel inside the brain mask: range 1 to 6 ppm, 50 points per ppm,
-step standard deviation 0.05, bounds -1 to 1, smoothing window 0.35 to 0.40,
-start and end at 0, scale drawn from 0 to 0.2. The assembly reads it from
-`<ID>_all_baselines.mat` and multiplies it with `baseline_r` = 0.3. The
-resulting signal is in the ground-truth files (`xtBaseline`).
-
-**Assembly** (`f_mrsi_sim_all.m`). Complex Gaussian noise with standard
-deviation `noise_r` x 10^-3 per real and imaginary part is added.
-
-- Training data: metabolites + macromolecules + residual water + lipid + noise.
-- Testing data 1: the same, plus the baseline.
-- Testing data 2: metabolites + macromolecules + baseline + noise.
+**Baseline** (testing data only). Generated outside this code with MRS-Sim
+(parameters in the paper). The assembly (`f_mrsi_sim_all.m`) reads it from
+`<ID>_all_baselines.mat` and multiplies it with `baseline_r` = 0.3.
 
 **Frequency axis.** `mrsi_sim_meta_basis.m` and `common/meta_mm_basis.mat`
 carry `hzpppm = 127.732434` and `ppmoff = 4.65`. These values only select the
@@ -222,12 +185,10 @@ settings with which it was generated.
 | `lipid_reference` | Lipid reference measurement that was used (1 or 2). |
 
 Two entries are not taken from the archived scripts but recovered from the
-released data. Rotation angle and slice range of `Sub1` to `Sub4`: the
+released data: the rotation angle and slice range of `Sub1` to `Sub4` (the
 T1-weighted image of the subject was rotated and cut for every angle and slab
-position and compared with the reference image of the dataset; the same search
-returns the archived values exactly for the subjects for which they are known.
-`df = 10` of `TestSub4`: the centring of the B0 map described above gives
-0.4 +/- 0.3 Hz for the other 31 datasets and 9.7 Hz for `TestSub4`.
+position and compared with the reference image of the dataset), and `df = 10`
+of `TestSub4` (from the centring of its B0 map).
 
 ## Repository layout
 
@@ -304,24 +265,21 @@ Stages 2 to 4 only need to be rerun if the pulses, the basis functions or the
 lipid reference are changed; their outputs are in `common/` or on Zenodo.
 
 A regenerated dataset is not identical to the released one in its lipid
-signal. The random draws (noise, the relaxation-time perturbations of the
-water model and the Gaussian lineshape parameter) come from MATLAB's default
-random stream and are reproduced when `run_synthesis.m` is run for one subject
-in a new MATLAB session: for `Sub5`, the metabolite, macromolecular, water and
-noise signals, the field map and the masks were identical to the released data
-to numerical precision (relative difference about 1e-14). The lipid signal
+signal. The random draws come from MATLAB's default random stream and are
+reproduced when `run_synthesis.m` is run for one subject in a new MATLAB
+session: for `Sub5`, all other signals, the field map and the masks were
+identical to the released data to numerical precision. The lipid signal
 depends on the registration of stage 5, which is not repeatable bit for bit
-(ANTs is run without a fixed random seed, and its version may differ). For
-`Sub5`, the regenerated lipid signal had the same distribution as the released
-one (correlation of the magnitude images 0.99, total signal 0.99, correlation
-of the summed spectra 0.9997) but differed by 20 to 25 % voxel by voxel. In
-addition, the T1-weighted image of the lipid measurement on Zenodo is defaced,
-whereas the original registration used it before defacing.
+(ANTs is run without a fixed random seed, its version may differ, and the
+T1-weighted image on Zenodo is defaced, whereas the original registration used
+it before defacing). For `Sub5`, the regenerated lipid signal had the same
+distribution as the released one (correlation of the summed spectra 0.9997)
+but differed by 20 to 25 % voxel by voxel.
 
 ### What cannot be regenerated from this repository
 
 - The baselines of the testing data: the MRS-Sim call is not part of this
-  code (parameters under "Signal model"). The baseline signals themselves are
+  code (parameters in the paper). The baseline signals themselves are
   in the ground-truth files.
 - The pulse design of stage 2 (`test_SLR.m`) needs the functions `rfslr` (SLR
   design) and `rab` (composition of two rotations given by their Cayley-Klein
@@ -335,22 +293,13 @@ whereas the original registration used it before defacing.
 
 `03_basis/macromolecules/` holds the nine macromolecular components and the
 damped creatine reference as NIfTI files; these are the inputs of stage 3.
-`03_basis/macromolecules/derivation/` documents how they were obtained, a step
-that precedes the simulation (see `Notes.txt` there for the list of substeps):
-
-| Substep | Script | What it does |
-|---|---|---|
-| 5 | `SubStep5_.../CalcFHWMOfMMBasisComponents.m` | Linewidths of the macromolecular basis components. |
-| 6 | `SubStep6_.../ConvertjMRUITextFilesToSpecNifti_v1.m` | Converts the components from jMRUI text files to `.mat` and NIfTI. |
-| 7 | `SubStep7_.../ConvertMMBasisSetFrom7Tto3T.m`, `CalcInVivoFHWMOfMMsAt3T.m` | Converts the 7 T components to 3 T and measures the in vivo linewidths at 3 T. |
-| 9 | `SubStep9_.../GetMMDependencyOnGMWM_v3.m` | Derives the gray- and white-matter ratios of each component from fitted volunteer data. |
-
-`dep/` holds the helper functions these scripts call, and `DataAndResults/` the
-small result files. The scripts are included as they were used, for
-documentation. Substeps 1 to 4 and 8 have no code here, and the larger inputs
-(the jMRUI text files, the LCModel basis sets, and the in vivo data) are not
-included, so substeps 6 and 7 cannot be rerun from this repository. The fitted
-volunteer maps that substep 9 reads are in `DataAndResults/MMData_v2.mat`.
+`03_basis/macromolecules/derivation/` documents how they were obtained (list
+of substeps in `Notes.txt`): the scripts of substeps 5, 6, 7 and 9 as they
+were used, their helper functions in `dep/`, and the small result files in
+`DataAndResults/`. Substeps 1 to 4 and 8 have no code here, and the larger
+inputs (the jMRUI text files, the LCModel basis sets, and the in vivo data)
+are not included, so substeps 6 and 7 cannot be rerun from this repository.
+Substep 9 reads the fitted volunteer maps in `DataAndResults/MMData_v2.mat`.
 
 ## Licence
 
