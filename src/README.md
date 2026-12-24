@@ -331,38 +331,6 @@ whereas the original registration used it before defacing.
   second script of stage 2, `test_water_WET1.m`, runs with the stored pulse
   profile `common/slr40_8k.mat`.
 
-### What was checked
-
-The scripts are the ones that were used, cleaned for release: one shared path
-setup, one table of settings, and the per-partition copies of the synthesis
-functions merged. The following was verified after the clean-up, with MATLAB
-R2025a, SPM8 revision 4667 and ANTs 2.6.5:
-
-- stage 1, run for one HCP subject (100610) and compared with the original
-  segmentation output: T1-weighted image and field maps identical, tissue
-  class different in 7 of 26 million voxels (SPM8 compiled anew);
-- stage 2: `test_water_WET1.m` regenerates `wet1_suppression.mat` exactly;
-- stage 3 regenerates `common/meta_mm_basis.mat` (differences below 1e-13);
-- stages 5 and 6, run for `Sub5` and compared with the released data: all
-  signals except the lipid signal identical to numerical precision (see
-  "Regenerating the data");
-- the assembly function gives the expected sum, noise level and output
-  variables for all three partitions on small synthetic inputs;
-- stage 7: `save_mrsi_nifti.py` reproduces the released NIfTI-MRS data, and
-  `save_nifti_mrs.py` the released anatomical image, field map, brain mask
-  and 16 metabolite maps;
-- `basis_sets/export_basis.py` reproduces the released basis functions;
-- the metabolite and macromolecular model reproduces the released signals to
-  numerical precision (`examples/forward_model.py`);
-- the evaluation script returns zero error for the ground truth scored
-  against itself;
-- substeps 5 and 9 of the derivation of the macromolecular components
-  reproduce the stored linewidths and ratios.
-
-Not rerun: `test_SLR.m` of stage 2 and stage 4 (functions and data listed
-above), and stage 6 for a testing dataset with its baseline input file, which
-is not part of this code.
-
 ## Derivation of the macromolecular components
 
 `03_basis/macromolecules/` holds the nine macromolecular components and the
