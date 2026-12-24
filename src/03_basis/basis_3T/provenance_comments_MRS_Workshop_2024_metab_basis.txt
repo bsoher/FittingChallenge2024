@@ -1,0 +1,64 @@
+
+From zoom Call 4/18/2024
+-----------------------------------------------------------------------
+Decided to:
+- remove signals above 4.3
+- split up tCr, Lac, PE peaks at 3.8 to include signals affected by water suppress as separate basis functions 
+
+From email Berhard Strasser, 4/9/2024
+-----------------------------------------------------------------------
+We are using resolution values based on 7T -> 3T MMol basis data
+
+PointsInDataset: 32768  
+SamplingInterval: 8.03892E-2 [ms]
+  SW -> 12439.481920457 Hz
+BeginTime: 0E0 [s]
+TransmitterFrequency: 1.2324E8  [Hz]
+
+
+
+From email Dennis van De Sande, 4/5/2024
+-----------------------------------------------------------------------
+I wanted to let you know that I’ve put the metabolite concentrations and T2 values (for 3T and 7T) 
+on the Box drive (dev/metabolite/Literare Values). Basically, we are using Concentraions.csv and 
+T2.csv, which are summaries of all data collected in Literature_values.xlsx. I combined everything 
+using the python script combine.py (which is also in the folder). Here, I’ve specified the selection 
+of metabolites we agreed upon during our meeting earlier today.
+
+
+So, to Summarize
+------------------------------
+
+
+Metabolite Name    Conc(mean [mM])    T2(mean [ms])
+                      (* denotes estimated value)
+--------------------------------------------------------------------
+
+Asp    GM              3.08              129.03
+GABA   GM              0.94              102.0
+Gln    GM              2.35              130.01
+Glu    GM              9.21              178.95
+Lac    GM              1.77*             110.0
+NAA    GM              9.55              265.31
+NAAG   GM              1.17              118.33         (in SVS example, basis is x3)
+PE     GM              2.12              119.0
+Tau    GM              1.93              123.0
+mI     GM              5.78              200.03
+sI     GM              0.43              125.0
+tCho   GM              1.71              149.51         (in SVS example, basis is x3)
+tCr    GM              7.85              243.88
+
+
+Asp    WM              2.07              148.0
+GABA   WM              0.75              102.0*
+Gln    WM              1.32              151.0
+Glu    WM              6.99              168.49
+Lac    WM              1.77*             159.0
+NAA    WM              9.11              291.44
+NAAG   WM              1.54              198.3          (in SVS example, basis is x3)
+PE     WM              2.12*             158.0
+Tau    WM              1.74              123.0*
+mI     WM              5.36              189.9
+sI     WM              0.57              170.0
+tCho   WM              1.59              146.19         (in SVS example, basis is x3)
+tCr    WM              7.75              196.11

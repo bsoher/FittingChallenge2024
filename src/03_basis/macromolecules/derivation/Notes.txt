@@ -1,0 +1,13 @@
+Notes:
+
+Step3: Create MM Basis-set components
+
+Substeps:
+
+Substeps 1-4: 	Reproduce Michals Povazans work and what basis set he used. Fit volunteer data with that basis set (necessary for Substep 9)
+Substep 5: 		Find out FWHM of MM in Michals basis set
+Substep 6: 		Convert the MMs of Michals basis set from jMRUI txt files to .mat and spectral nifti format
+Substep 7: 		Find the FWHM of MMs in-vivo. With that info we know how much we need to broaden the MM-basis set to make a realistic FWHM (the basis set components have already a large FWHM, so only knowing the in-vivo FWHM is not enough)
+Substep 8:		Find out scaling of recreated MM basis set vs the one used by Michal Povazan (there is a factor of 1000 between them).
+Substep 9:		Use results from Substeps 1-4 (fitted volunteer data) to find out GM-WM contrast of each MM component
+	

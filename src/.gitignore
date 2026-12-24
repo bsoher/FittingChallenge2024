@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+._*
+
+# Python
+__pycache__/
+*.pyc
+
+# data and large inputs (HCP data, Zenodo files, SPM8)
+data/
+util/spm8/
+common/wet1_suppression.mat
+common/lipid_ref/
+common/lipid_ref_new/
+common/*.nii.gz
+
+# example output
+examples/*.png

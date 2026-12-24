@@ -1,2 +1,0 @@
-
-This directory will remain empty until after the Challenge is complete to maintain data set creation confidentiality. Subsequent to completion, all development/simulation code and documentation will be housed in this location.

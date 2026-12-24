@@ -1,0 +1,2380 @@
+<vespa_export version="1.0.0">
+	<!--
+This XML file is in Vespa Interchange File Format (VIFF). You can download
+applications that read and write VIFF files and learn more about VIFF here:
+https://github.com/vespa-mrs/vespa/tree/main/vespa
+
+It was created with Vespa version 1.1.1rc1.
+-->
+	<timestamp>2024-04-05T06:54:48</timestamp>
+	<comment>Exported this from home computer to install on work computer</comment>
+	<experiment id="0b8e126a-be37-4fd8-9cc9-236473502116" version="1.1.0">
+		<name>MRS_Workshop_2024_basisSet_3T</name>
+		<created>2024-04-04T22:09:42</created>
+		<investigator>Brian J Soher</investigator>
+		<comment>3T basis set for use in 2024 MRS Workshop SI Fitting Challenge. B0=127.732434, seq=One-Pulse</comment>
+		<main_field_frequency>127.732434</main_field_frequency>
+		<isotope>1H</isotope>
+		<peak_search_ppm_low>-1.0</peak_search_ppm_low>
+		<peak_search_ppm_high>12.0</peak_search_ppm_high>
+		<blend_tolerance_ppm>0.0015</blend_tolerance_ppm>
+		<blend_tolerance_phase>50.0</blend_tolerance_phase>
+		<pulse_sequence id="28e07f4b-5d37-43e0-828d-4e7a733fd542" version="1.0.0">
+			<name>One-Pulse</name>
+			<created>2011-10-21T20:39:42</created>
+			<creator>Brian Soher</creator>
+			<comment>This is an example PyGAMMA pulse sequence for use in Vespa-Simulation
+
+A timing diagram for this pulse sequence can be found in the Appendix of the Simulation User Manual.
+</comment>
+			<sequence_code>import pygamma as pg
+
+def run(sim_desc):
+    #------------------------------------------------------------------------
+    # This is an example PyGAMMA pulse sequence for use in Vespa-Simulation
+    #
+    # A timing diagram for this pulse sequence can be found in the Appendix 
+    # of the Simulation User Manual.
+    #------------------------------------------------------------------------
+    spin_system = sim_desc.spin_system
+
+    # the isotope string used to sort/select the metabolites of interest is passed 
+    # in the sim_desc object so the user can tailor other object within their 
+    # code to be nuclei specific, such as the observe operator or pulses
+    obs_iso = sim_desc.observe_isotope
+
+    # set up steady state and observation variables
+    H   = pg.Hcs(spin_system) + pg.HJ(spin_system) 
+    D   = pg.Fm(spin_system, obs_iso) 
+    ac  = pg.acquire1D(pg.gen_op(D), H, 0.000001) 
+    ACQ = ac 
+
+    # excite and acquire the data
+    sigma  = pg.sigma_eq(spin_system) 
+    sigma0 = pg.Iypuls(spin_system, sigma, obs_iso, 90.0) 
+
+    # instantiate and save transition table of simulation results
+    # note. this step copies the TTable1D result from the ACQ into
+    #       a TTable1D object in the sim_desc object. Thus, when
+    #       we return from this function and the ACQ variable gets
+    #       garbage collected, our copy of the results in not affected
+    sim_desc.mx = pg.TTable1D(ACQ.table(sigma0))
+</sequence_code>
+			<binning_code>import pygamma
+
+def run(sim_desc):
+    area   = pygamma.DoubleVector(0)
+    ppm    = pygamma.DoubleVector(0)
+    phase  = pygamma.DoubleVector(0)
+    field  = sim_desc.field
+    nspins = sim_desc.nspins
+    tolppm = sim_desc.blend_tolerance_ppm
+    tolpha = sim_desc.blend_tolerance_phase
+    ppmlow = sim_desc.peak_search_ppm_low
+    ppmhi  = sim_desc.peak_search_ppm_high
+
+    bins = sim_desc.mx.calc_spectra(ppm, area, phase, field, nspins, tolppm, tolpha, ppmlow, ppmhi)
+    
+    return (ppm, area, phase)
+</binning_code>
+		</pulse_sequence>
+		<metabolite id="533ac7e6-4dcd-427d-b1df-439be07ec63b" version="1.0.0">
+			<name>GPC-gp</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.605</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.672</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.903</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.871</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.946</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>31P</isotope>
+				<chemical_shift>100.0</chemical_shift>
+			</spin>
+			<j_coupling>-14.78</j_coupling>
+			<j_coupling>5.77</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>4.53</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>5.77</j_coupling>
+			<j_coupling>4.53</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>-14.78</j_coupling>
+			<j_coupling>6.03</j_coupling>
+			<j_coupling>6.03</j_coupling>
+		</metabolite>
+		<metabolite id="c0162d97-a6a2-442d-8c69-73bdac12bb9b" version="1.0.0">
+			<name>GSH_glu</name>
+			<created>2011-05-17T12:07:38</created>
+			<creator>uzay emir</creator>
+			<comment>Cloned 17 May, 2011 12:07:38 from 6b9fd1ba-d904-477f-9f49-a8dca5751697 (glutathione-glutamate)
+
+Imported 01 November, 2011 03:47:32 PM
+
+Imported 12 January, 2012 09:58:07
+</comment>
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.7715</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.1572</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.1487</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.5286</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.5574</chemical_shift>
+			</spin>
+			<j_coupling>6.35</j_coupling>
+			<j_coupling>6.36</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>-15.53</j_coupling>
+			<j_coupling>6.72</j_coupling>
+			<j_coupling>7.68</j_coupling>
+			<j_coupling>7.87</j_coupling>
+			<j_coupling>7.08</j_coupling>
+			<j_coupling>-15.92</j_coupling>
+		</metabolite>
+		<metabolite id="f779ae11-75e8-467f-bca4-f10a4e3361e0" version="1.0.0">
+			<name>GSH_gly</name>
+			<created>2011-05-17T12:09:02</created>
+			<creator>uzay emir</creator>
+			<comment>Cloned 17 May, 2011 12:09:02 from 198aa0e0-8c65-44fd-86b7-a1a540841dde (glutathione-glycine)
+
+Imported 01 November, 2011 03:47:32 PM
+
+Imported 12 January, 2012 09:58:07
+</comment>
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.7706</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.7706</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>4.5758</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.9312</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.9695</chemical_shift>
+			</spin>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>7.26</j_coupling>
+			<j_coupling>5.13</j_coupling>
+			<j_coupling>-14.16</j_coupling>
+		</metabolite>
+		<metabolite id="4ffc1254-049b-4a31-bc04-31e414b73bf7" version="1.0.0">
+			<name>NAAG-truncated</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.042</chemical_shift>
+			</spin>
+		</metabolite>
+		<metabolite id="023bc7b6-006c-4f74-9f3b-27e3cf996aa2" version="1.0.0">
+			<name>acetate</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>1.904</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>1.904</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>1.904</chemical_shift>
+			</spin>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+		</metabolite>
+		<metabolite id="40833f78-ef1d-485d-9994-9837eb2d1aec" version="1.0.0">
+			<name>alanine</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>1.4667</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>1.4667</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>1.4667</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.7746</chemical_shift>
+			</spin>
+			<j_coupling>-14.366</j_coupling>
+			<j_coupling>-14.366</j_coupling>
+			<j_coupling>7.234</j_coupling>
+			<j_coupling>-14.366</j_coupling>
+			<j_coupling>7.234</j_coupling>
+			<j_coupling>7.234</j_coupling>
+		</metabolite>
+		<metabolite id="a1b9f07b-3665-4ce8-ba4a-5f454baf9681" version="1.0.0">
+			<name>aspartate</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.8914</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.8011</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.6533</chemical_shift>
+			</spin>
+			<j_coupling>3.647</j_coupling>
+			<j_coupling>9.107</j_coupling>
+			<j_coupling>-17.426</j_coupling>
+		</metabolite>
+		<metabolite id="05f7a5b8-e0fc-4dc6-94f4-9c5aac1048d3" version="1.0.0">
+			<name>atp-adenosine</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>8.224</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>8.514</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>6.755</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>6.755</chemical_shift>
+			</spin>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+		</metabolite>
+		<metabolite id="207e3e60-81d6-4be7-82fc-148132501cba" version="1.0.0">
+			<name>atp-ribose</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>6.129</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>4.796</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>4.616</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>4.396</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>4.295</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>4.206</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>31P</isotope>
+				<chemical_shift>0.0</chemical_shift>
+			</spin>
+			<j_coupling>5.7</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>5.3</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>3.8</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>3.0</j_coupling>
+			<j_coupling>3.1</j_coupling>
+			<j_coupling>1.9</j_coupling>
+			<j_coupling>-11.8</j_coupling>
+			<j_coupling>6.5</j_coupling>
+			<j_coupling>4.9</j_coupling>
+		</metabolite>
+		<metabolite id="2b742886-dec3-42e9-af01-a51bc50db40d" version="1.0.0">
+			<name>choline-methylene</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>4.054</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>4.054</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.501</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.501</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>14N</isotope>
+				<chemical_shift>100.0</chemical_shift>
+			</spin>
+			<j_coupling>-14.1</j_coupling>
+			<j_coupling>3.14</j_coupling>
+			<j_coupling>6.979</j_coupling>
+			<j_coupling>2.572</j_coupling>
+			<j_coupling>7.011</j_coupling>
+			<j_coupling>3.168</j_coupling>
+			<j_coupling>2.681</j_coupling>
+			<j_coupling>-14.07</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+		</metabolite>
+		<metabolite id="c78b350c-561b-4d8c-a968-646f2ace60ca" version="1.0.0">
+			<name>choline-trimethyl</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.185</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.185</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.185</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.185</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.185</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.185</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.185</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.185</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.185</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>14N</isotope>
+				<chemical_shift>100.0</chemical_shift>
+			</spin>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.57</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.57</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.57</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.57</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.57</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.57</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.57</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.57</j_coupling>
+			<j_coupling>0.57</j_coupling>
+		</metabolite>
+		<metabolite id="53438094-d020-42d0-b41b-a7268f651cba" version="1.0.0">
+			<name>creatine</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>6.649</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.913</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.913</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.027</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.027</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.027</chemical_shift>
+			</spin>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+		</metabolite>
+		<metabolite id="e8d82c7e-66dd-412c-8a21-e0d8ca4323c4" version="1.0.0">
+			<name>ethanolamine</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.8184</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.8184</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.1467</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.1467</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>14N</isotope>
+				<chemical_shift>100.0</chemical_shift>
+			</spin>
+			<j_coupling>-10.64</j_coupling>
+			<j_coupling>3.897</j_coupling>
+			<j_coupling>6.794</j_coupling>
+			<j_coupling>0.657</j_coupling>
+			<j_coupling>6.694</j_coupling>
+			<j_coupling>3.798</j_coupling>
+			<j_coupling>0.142</j_coupling>
+			<j_coupling>-11.71</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+		</metabolite>
+		<metabolite id="2bdcaf78-c705-4765-a1e6-9f3de067b072" version="1.0.0">
+			<name>gaba</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.0128</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.0128</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>1.889</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>1.889</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.284</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.284</chemical_shift>
+			</spin>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>5.372</j_coupling>
+			<j_coupling>7.127</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>10.578</j_coupling>
+			<j_coupling>6.982</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>7.755</j_coupling>
+			<j_coupling>7.432</j_coupling>
+			<j_coupling>6.173</j_coupling>
+			<j_coupling>7.933</j_coupling>
+			<j_coupling>0.0</j_coupling>
+		</metabolite>
+		<metabolite id="8f189d1b-147c-4fdb-965b-5844a5da1faa" version="1.0.0">
+			<name>glucose-alpha</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>5.216</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.519</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.698</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.395</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.822</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.826</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.749</chemical_shift>
+			</spin>
+			<j_coupling>3.8</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>9.6</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>9.4</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>9.9</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>1.5</j_coupling>
+			<j_coupling>6.0</j_coupling>
+			<j_coupling>-12.1</j_coupling>
+		</metabolite>
+		<metabolite id="b3ea6621-d4a1-4a6e-b706-af31f0c9098e" version="1.0.0">
+			<name>glucose-beta</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>4.63</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.23</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.473</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.387</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.45</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.882</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.707</chemical_shift>
+			</spin>
+			<j_coupling>8.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>9.1</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>9.4</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>8.9</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>1.6</j_coupling>
+			<j_coupling>5.4</j_coupling>
+			<j_coupling>-12.3</j_coupling>
+		</metabolite>
+		<metabolite id="af680e2e-0b0c-4732-a96d-73ed9374244f" version="1.0.0">
+			<name>glutamate</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.7433</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.0375</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.12</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.3378</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.352</chemical_shift>
+			</spin>
+			<j_coupling>7.331</j_coupling>
+			<j_coupling>4.651</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>-14.849</j_coupling>
+			<j_coupling>6.413</j_coupling>
+			<j_coupling>8.406</j_coupling>
+			<j_coupling>8.478</j_coupling>
+			<j_coupling>6.875</j_coupling>
+			<j_coupling>-15.915</j_coupling>
+		</metabolite>
+		<metabolite id="218e323f-ff4b-4c3a-b297-22ac7424a428" version="1.0.0">
+			<name>glutamine</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.753</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.129</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.109</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.432</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.454</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>6.816</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>7.529</chemical_shift>
+			</spin>
+			<j_coupling>5.847</j_coupling>
+			<j_coupling>6.5</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>-14.504</j_coupling>
+			<j_coupling>9.165</j_coupling>
+			<j_coupling>6.347</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>6.324</j_coupling>
+			<j_coupling>9.209</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>-15.371</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+		</metabolite>
+		<metabolite id="6b9fd1ba-d904-477f-9f49-a8dca5751697" version="1.0.0">
+			<name>glutathione-glutamate</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.769</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.159</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.146</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.51</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.56</chemical_shift>
+			</spin>
+			<j_coupling>6.34</j_coupling>
+			<j_coupling>6.36</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>-15.48</j_coupling>
+			<j_coupling>6.7</j_coupling>
+			<j_coupling>7.6</j_coupling>
+			<j_coupling>7.6</j_coupling>
+			<j_coupling>6.7</j_coupling>
+			<j_coupling>-15.92</j_coupling>
+		</metabolite>
+		<metabolite id="198aa0e0-8c65-44fd-86b7-a1a540841dde" version="1.0.0">
+			<name>glutathione-glycine</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.769</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.769</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>4.5608</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.9264</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.9747</chemical_shift>
+			</spin>
+			<j_coupling>-14.06</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>7.09</j_coupling>
+			<j_coupling>4.71</j_coupling>
+			<j_coupling>-14.06</j_coupling>
+		</metabolite>
+		<metabolite id="32d2ed2f-6558-47c2-ba4a-0612edad35c1" version="1.0.0">
+			<name>glycerol</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.5522</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.6402</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.7704</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.5522</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.6402</chemical_shift>
+			</spin>
+			<j_coupling>-11.715</j_coupling>
+			<j_coupling>4.427</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>6.485</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>4.427</j_coupling>
+			<j_coupling>6.485</j_coupling>
+			<j_coupling>-11.715</j_coupling>
+		</metabolite>
+		<metabolite id="743a005c-3c58-4cfe-9c0a-e6d3dcf1a762" version="1.0.0">
+			<name>glycine</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.548</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.548</chemical_shift>
+			</spin>
+			<j_coupling>0.0</j_coupling>
+		</metabolite>
+		<metabolite id="5c86969e-7b7e-4103-b088-83c9b2ae1212" version="1.0.0">
+			<name>h20_bjs</name>
+			<created>2012-03-26T14:31:46</created>
+			<creator>Brian J. Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>4.69</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>4.69</chemical_shift>
+			</spin>
+			<j_coupling>0.0</j_coupling>
+		</metabolite>
+		<metabolite id="7eb8263f-c2a9-4940-81ed-108f67f85151" version="1.0.0">
+			<name>histamine</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.9813</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.9897</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.2916</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.2916</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>7.852</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>7.094</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>14N</isotope>
+				<chemical_shift>100.0</chemical_shift>
+			</spin>
+			<j_coupling>-16.12</j_coupling>
+			<j_coupling>6.868</j_coupling>
+			<j_coupling>8.147</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>7.001</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>-14.145</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.73</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.73</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>1.07</j_coupling>
+			<j_coupling>1.19</j_coupling>
+		</metabolite>
+		<metabolite id="f7c61d3f-91a4-4f12-943c-3d3fd136680b" version="1.0.0">
+			<name>histidine</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.9752</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.1195</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.2212</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>7.791</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>7.058</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>14N</isotope>
+				<chemical_shift>100.0</chemical_shift>
+			</spin>
+			<j_coupling>7.959</j_coupling>
+			<j_coupling>4.812</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>-15.513</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.72</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.72</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>1.07</j_coupling>
+			<j_coupling>1.2</j_coupling>
+		</metabolite>
+		<metabolite id="86fb55a1-9417-4760-978b-c2a34a62d896" version="1.0.0">
+			<name>homocarnosine-truncated</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>7.075</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>8.081</chemical_shift>
+			</spin>
+			<j_coupling>0.0</j_coupling>
+		</metabolite>
+		<metabolite id="884f7be8-fbce-43aa-bd0e-542f94886c28" version="1.0.0">
+			<name>lactate</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>4.0974</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>1.3142</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>1.3142</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>1.3142</chemical_shift>
+			</spin>
+			<j_coupling>6.933</j_coupling>
+			<j_coupling>6.933</j_coupling>
+			<j_coupling>6.933</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+		</metabolite>
+		<metabolite id="72a6393f-298e-409f-9cd3-890ff7c9c799" version="1.0.0">
+			<name>myo-inositol</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.5217</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>4.0538</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.5217</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.6144</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.269</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.6144</chemical_shift>
+			</spin>
+			<j_coupling>2.889</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>9.998</j_coupling>
+			<j_coupling>3.006</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>9.997</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>9.485</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>9.482</j_coupling>
+		</metabolite>
+		<metabolite id="39fa61db-7f7a-4095-8465-87b60a19565e" version="1.0.0">
+			<name>n-acetylaspartate</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>7.8205</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>4.3817</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.6727</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.4863</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.008</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.008</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.008</chemical_shift>
+			</spin>
+			<j_coupling>6.4</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>3.861</j_coupling>
+			<j_coupling>9.821</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>-15.592</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+		</metabolite>
+		<metabolite id="b0b81f85-a128-4d14-8ffd-f6f905066f32" version="1.0.0">
+			<name>phenylalanine</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>7.3223</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>7.4201</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>7.3693</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>7.4201</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>7.3223</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.9753</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.2734</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.1049</chemical_shift>
+			</spin>
+			<j_coupling>7.909</j_coupling>
+			<j_coupling>1.592</j_coupling>
+			<j_coupling>0.493</j_coupling>
+			<j_coupling>1.419</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>7.204</j_coupling>
+			<j_coupling>0.994</j_coupling>
+			<j_coupling>0.462</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>7.534</j_coupling>
+			<j_coupling>0.97</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>7.35</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>5.209</j_coupling>
+			<j_coupling>8.013</j_coupling>
+			<j_coupling>-14.573</j_coupling>
+		</metabolite>
+		<metabolite id="0fc55bfd-a27b-4ade-beec-22698090a299" version="1.0.0">
+			<name>phosphocreatine</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.029</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.029</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.029</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.93</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.93</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>6.581</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>7.296</chemical_shift>
+			</spin>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+		</metabolite>
+		<metabolite id="06304fa7-3759-4382-8c85-c0f58cd67eb7" version="1.0.0">
+			<name>phosphorylcholine-notrimethyl</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>4.2805</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>4.2805</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.641</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.641</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>14N</isotope>
+				<chemical_shift>100.0</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>31P</isotope>
+				<chemical_shift>40.0</chemical_shift>
+			</spin>
+			<j_coupling>-14.89</j_coupling>
+			<j_coupling>2.284</j_coupling>
+			<j_coupling>7.231</j_coupling>
+			<j_coupling>2.86</j_coupling>
+			<j_coupling>6.298</j_coupling>
+			<j_coupling>7.326</j_coupling>
+			<j_coupling>2.235</j_coupling>
+			<j_coupling>2.772</j_coupling>
+			<j_coupling>6.249</j_coupling>
+			<j_coupling>-14.19</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+		</metabolite>
+		<metabolite id="0bc71a27-9f56-45c2-8b8c-2aa03eb17b3e" version="1.0.0">
+			<name>phosphorylcholine-trimethyl</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.208</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.208</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.208</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.208</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.208</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.208</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.208</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.208</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.208</chemical_shift>
+			</spin>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+		</metabolite>
+		<metabolite id="af3acc91-28ae-4bee-9911-08b26fb1341c" version="1.0.0">
+			<name>phosphorylethanolamine</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.9765</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.9765</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.216</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.216</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>14N</isotope>
+				<chemical_shift>100.0</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>31P</isotope>
+				<chemical_shift>40.0</chemical_shift>
+			</spin>
+			<j_coupling>-14.56</j_coupling>
+			<j_coupling>3.182</j_coupling>
+			<j_coupling>6.716</j_coupling>
+			<j_coupling>0.464</j_coupling>
+			<j_coupling>7.288</j_coupling>
+			<j_coupling>7.204</j_coupling>
+			<j_coupling>2.98</j_coupling>
+			<j_coupling>0.588</j_coupling>
+			<j_coupling>7.088</j_coupling>
+			<j_coupling>-14.71</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+		</metabolite>
+		<metabolite id="3b554cb1-c052-4ff2-9007-80ff35e4435f" version="1.0.0">
+			<name>pyruvate</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.359</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.359</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.359</chemical_shift>
+			</spin>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+		</metabolite>
+		<metabolite id="7484cc6b-8637-4726-9375-b70d90ccc2fa" version="1.0.0">
+			<name>scyllo-inositol</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.34</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.34</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.34</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.34</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.34</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.34</chemical_shift>
+			</spin>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+		</metabolite>
+		<metabolite id="85b344db-037f-4268-8e98-3e4402a53b7f" version="1.0.0">
+			<name>serine</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.8347</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.9379</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.9364</chemical_shift>
+			</spin>
+			<j_coupling>5.979</j_coupling>
+			<j_coupling>3.561</j_coupling>
+			<j_coupling>-12.254</j_coupling>
+		</metabolite>
+		<metabolite id="2fa15b9e-49cc-4866-b958-6d4ae46e0a0c" version="1.0.0">
+			<name>succinate</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.392</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.392</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.392</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.392</chemical_shift>
+			</spin>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+		</metabolite>
+		<metabolite id="8e46ee56-8912-4401-aea9-e449523ea9a8" version="1.0.0">
+			<name>taurine</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.4206</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.4206</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.2459</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.2459</chemical_shift>
+			</spin>
+			<j_coupling>-12.438</j_coupling>
+			<j_coupling>6.742</j_coupling>
+			<j_coupling>6.464</j_coupling>
+			<j_coupling>6.403</j_coupling>
+			<j_coupling>6.792</j_coupling>
+			<j_coupling>-12.93</j_coupling>
+		</metabolite>
+		<metabolite id="8a641743-c22d-4f46-833d-fd90274f822d" version="1.0.0">
+			<name>threonine</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.5785</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>4.2464</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>1.3158</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>1.3158</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>1.3158</chemical_shift>
+			</spin>
+			<j_coupling>4.917</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>6.35</j_coupling>
+			<j_coupling>6.35</j_coupling>
+			<j_coupling>6.35</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+		</metabolite>
+		<metabolite id="a3613ff1-67af-4015-a8be-3c16f33e6778" version="1.0.0">
+			<name>tryptophan</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>4.0468</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.4739</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.2892</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>7.312</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>7.726</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>7.2788</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>7.197</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>7.536</chemical_shift>
+			</spin>
+			<j_coupling>4.851</j_coupling>
+			<j_coupling>8.145</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>-15.368</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>7.6</j_coupling>
+			<j_coupling>1.0</j_coupling>
+			<j_coupling>0.945</j_coupling>
+			<j_coupling>7.507</j_coupling>
+			<j_coupling>1.2</j_coupling>
+			<j_coupling>7.677</j_coupling>
+		</metabolite>
+		<metabolite id="45e16c8f-a94d-4162-957e-994f1bbbfeb7" version="1.0.0">
+			<name>tyrosine</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.9281</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.1908</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.037</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>7.1852</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>6.8895</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>6.8895</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>7.1852</chemical_shift>
+			</spin>
+			<j_coupling>5.147</j_coupling>
+			<j_coupling>7.877</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>-14.726</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>7.981</j_coupling>
+			<j_coupling>0.311</j_coupling>
+			<j_coupling>2.538</j_coupling>
+			<j_coupling>2.445</j_coupling>
+			<j_coupling>0.46</j_coupling>
+			<j_coupling>8.649</j_coupling>
+		</metabolite>
+		<metabolite id="f2ba527f-b90d-4789-88d7-3147b575a150" version="1.0.0">
+			<name>valine</name>
+			<created>2010-03-24T16:20:18</created>
+			<creator>Brian Soher</creator>
+			<comment />
+			<deactivated />
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>3.5953</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>2.2577</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>1.0271</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>1.0271</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>1.0271</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>0.9764</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>0.9764</chemical_shift>
+			</spin>
+			<spin>
+				<isotope>1H</isotope>
+				<chemical_shift>0.9764</chemical_shift>
+			</spin>
+			<j_coupling>4.405</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>6.971</j_coupling>
+			<j_coupling>6.971</j_coupling>
+			<j_coupling>6.971</j_coupling>
+			<j_coupling>7.071</j_coupling>
+			<j_coupling>7.071</j_coupling>
+			<j_coupling>7.071</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+			<j_coupling>0.0</j_coupling>
+		</metabolite>
+		<simulations version="1.1.0">
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:00</completed>
+				<metabolite_id>533ac7e6-4dcd-427d-b1df-439be07ec63b</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="122" data_type="float64">eNqdjv1X02UYxkFQkT3f5/kyFUa+gAlO3FCYuHRy4MIxFZVXxYmdQnAQhsIEjFIEpkfUiTIU1BkyOcLxrdCVL1AHcUEKhxD1KC8iIXEsI00QYwXnaOtf6P7t+pz7/lz3sYjY8Kg4e7vP7HaJNUmZmzPECk9xYPJisdRTnJyekZWRkBafnqFJ+o8vT9iamWTjmSkJ2iRbnusvk0l9pJ67Pf/3OO+I0e/T6QRYUjO4Lr9IgG8vUV9qFEDUdq7000oBFH+oJaUDArSYE8aCxwTwSXn+3MuRQCeqVNUTgrLrOVHtbgRaqyzk1jSCvvbg5UneBOFPm4t6fAk61seKJi0m2DUrzOC7gkBtWvF29EOC0OzEG5HJBLM9Tu+N30Pg5T/HN/sggVEpdww4QnBZ+ehjVyNBCzupTD9juzOs1SSYCVQih4fnawlq5JbEDe0EvhOjbup/JbhRuibv+CuC6LPyKydGCbjXBa2t9hziH8xVTnPi0D1/OLnChcPVH6y/LBVxGHjy1zd3p3NoKolzG/LiEBevfVUm4/DUR7t7WRCHZOvW4VwVh5iYlNDWSA65xrDvczM47C/aW2CfZ8trq6rH6zkkWB+M21LM4UfTgzsLyjl8XXEiZW+lzTtwb4bxOgfhG+uoS52tL3yKc5GFQ0Hhud9FTRwmd87ru3GfQ0lARP/IMIevGnc+fPSWw1314artjhTMdcKCZwKKx/yB0GMuFN+NHbWsmkGRc01K62ZRXJzZaMrwpph7TSLrlFD8o89btG2BbW+KOdp+KUWDIuzki1UUXeaoeTo1hapXoViTQnE/RhbipaUQO/YJj2bb+LL5gQ0HKCTTm0i5gWKbaV9p0CkKfd2wU4eJom+qfL3lgq2P25zeVksRMPuUKbqRQnTob9e2Zoqsx5lM3k7hHqi6+vkABS9S9rmMUBTnepT3vrP5LhXelhKGyjP38iSTGbb0NzRr3mMwiIZWbZzJ4OB+yFr5PoPicLW1VspQ6FAvHvRjMOt6hJJFDL1P/BaNBDOsVHqzVhVDYkRLzfkohja3euFUNYPcb+Xgao3Ne2GJU1Mqw+pSw2LrdoZdBW4njTsYJizjJEFfMDinpYaYdAzFOfOL6woY+ofyn3cfYXCpFV4PLGHoaqwmKy/a/jIcXLOhhqHh5f7beRaGKp/uK8I7DK5vvlzX1MHgNH7o5mgPQ2arxd/4jKFE7mF2fslw+V2bo+41w8ywT3ZaRxjSZmt7IyfysP7Z4xcr4CE9rdx0nOfR9XNz8W+TeZQZ+k2d7jyCB0cWNs7iEXDrJ3O+Dw87dXXIOBmPSYYK7y45jw/y9fZnQ3ikRlJd/goeH4lue2o28lg4J0fquImHrEyX5ZDIY/vyF2azlse/mQKdZg==</ppms>
+				<areas encoding="npy zlib base64" shape="122" data_type="float64">eNqdkOtXEgYARzWtLNestVGbWiQpvrLCnqD9hDw+5lw1NfVYIiJIJaGQI6egRltZ1nxsSx2WVDaUfKTjiGbkg0htlSYrjYmtpZZUVs7aTmpz/0L3270fb+GXEaHboy0tvrZIJydwRGwhmUok+3A3kT2JZK5AeEDI2s8UCBM4//cAVpKIM9NFPFYyZ8Zd11Ionm6eRAnxvZlP9TY8UhW5oJe/BF0vvUEhtoTx7WkYCPPp999Ch43pmKpJ/z14I1pJQZQABI8rDtPx+xGYYVV1W8yHzSaS8YWQj6Qen7ENvnzQHY98YLIVYJQbb9K9FuD0A+mCm2PJyMz4NrFnXQGOSln/EL9YjNlhneRBegwowtG7zPh9KC7yzxSHp4LC8zxclJ+O7G2XLWZ9xsCUO6f8k8E4SNvnmx9u24udqequM3w+GgyckOnKDuiHjpVEXVMiznzxfJtUCU3d8XuPKEps3reKW6ZXIoJg6b7ArhvNNvRzsqVNOB659VVbXwXo0eXaH12qsNJiLKZ3TIfP+58w+kL6YPrYbmzcuRrXSf0OuwdqoBFcLLpj3QPBnDcFS/5wRNnce4Fp839GS+Mc72XyQ9g4Ht3NcvNAuKjCPXmRDP8mR9FaBk4gOi79WtCgCMybZ1SsMAJy//z0uu0VFlzZYlKn+iAWdbj9cvuSAKtmaRmOLidxf8PEgUS/mZ9Wz++nlQiRIpX+Ku9wRJ/s0lXFeRkIBeFSXr8EjX7lL9/WJSCnM9LwzrwQ9r6bNbWsFHh0aaxclwph9c10FOOqEvx0xdtU/m7ssL7l5VEai1pTRaqoLhFt1Qtnh2dxsdNi7ZtLmQkQ6t0Vek0+LBsdYpOkIZhWZ5+teKDAq2dHnddr8tDWXTfJnDiEye007ZNEOf4ONlTVXNiFDtoow8Atxe/iu15Theux5kxrTQu3AZHdpCHVosuYCCV/ZG7KhbrfW15D02Fr03evHWbfwkM9W0ILuoEV54oNy4klcJjTVKpl6hBlfc/W6WwdlrASqa2sdlQ7Nccvy1bDbKDbPJ1bDydJfWX5kzaoUmyD6q+oUdM1rh4KbsU8esSJ12nXMExd5X/wRhcCxM+udq5pRwb7yNoccRnYEwU9kQ2NkB15mZHrXIt1I62l47EKDD+Sa2UHW3E0zTi0UZmFNUy+b4zRF7pgGz8nYyTmjeY///BpDjzot5DZewquIT+dkuQdxpTc5XFgRRo6B2Nf3VmZAEKj/l2WKgW8XV651SNy/LVaRZKkZcEcRFhBCt+D307Wyler9yK0kOp12m4DAqx6h91D9kGXzTFa1rIhrrcf8EtKgDjU1TQ8WYLTucTFPGMcNo42pyh69+BU7Av7juLt8NlCbe84FwRGc6XnCy8eHieHFhF+YCOvbPMWnY4N66+WXyhr2YH/AKMl6eI=</areas>
+				<phases encoding="npy zlib base64" shape="122" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGRkY6mjoKtQpkAy6GUTAKRsGwAQA6VxuA</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:00</completed>
+				<metabolite_id>c0162d97-a6a2-442d-8c69-73bdac12bb9b</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="57" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+Rqm5jqaOgq1CuQDLtm/u+q+8/23n81durL51n9720yLCi1uBofm+UHVc4sYHPqmCp3cUMfgYG1offXWJAaHcvem+M+PGRw8zzR8n/CCwaHh0alZ5h8YHOTfpslkfGdwEFzY1vH3F4OD84eUvixmRgehvLUsyeyMDned98zeKMLo4BFp0OYcwujwbfLlOS+iGB2uiHuoTI1jdNgqNn2HYwajw34BvQusuYwOe9InnAovZ3SQ36C2t6ea0WG2OdcLvi5GhwkOT84mnmN0UO57OOvKXUaHH+9+bC96y+gg8fWm1OL/jA5rBWdof/Fjcpi0ZPm968lMDgFVR6r0s5gc7ghNEunJZ3JYzc53uuoTk0PDwcaVk74yOZROvLRoZiizw/uqveJHkpkdPoR4zNtWzOxQoZwWVl3B7HAtUXi3w2lmh/8XtZ7KvmR2ENv1TVL8A7ODzHY/yQIfFgdpE57zBYEsDhcPyz/7E8/iIPH/meG/FBaHhynGC3blszjcvX32t3Yxi8MjCf2v9SdYHFiTzexePWRxyJLvvK/+lMVhr3O+888oVgeWLSJRy/JYHZ492e+ldZ/VIcjZ6hvrSV6H5MpKdndpPgeH67+e3dThc2ib/e5MkCGfQ0ZaguRNez6H9W9MuHon8TkAAOeq2+c=</ppms>
+				<areas encoding="npy zlib base64" shape="57" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+Rqm5jqaOgq1CuQDrt+8upL9dir2Oi95dsRcUrFnP2/BKaSkaR/cE2JX/VTLPv/DHiH/pdvsNz3s5TB9ud2+6dDro0aq2+39rx1Xk3NVsX/2U+eF0IM99s+2fVsqO3Gf/RO7fs3lx/fai2ws1j2yZYd95GZDr0y2nfamy4KEuB/MsM9hf//ppMQ++ynnWd0NcyfZH75e2hkTs98+r6dN2P74bntx09omxScX7BeXMwv/2nfEXvlvd9Qf7Sn2Vq/M+e1d1ID2fprwLfSo/aa60zkPLh2zP2PaEXAhzsS+wvH2loXtBvYb91oUS59SsU/Oimis2G5sb2+x8tt9VR17zZZ2f80CW/uv99icfbel2C9nYw71W5dh3yd9YOJDlXx7pjyXwpTn8fatmYf5Dd/q278+dZUpUl3dfhKbcKY/d6x93Z/Ic9dKr9r/iF3ibe9yxb73geMVHfNl9nuEj2WUp52yny90a/3PSXftu1IF9as2TLT/rPB2VUrVXvvyObq7v6zfYx90qfLuFtET9l0XPt0U3HTM/gSLpodrYaF94eOM855VBfbxLs8OedUn2q8JNn7z0TzZXvei0Ywnfy7Yn/P3cn290MCec0aR/6v3t+1bF95mz7mz3t681sb6uJCB/Zdsi52c4ufsAYyP7m0=</areas>
+				<phases encoding="npy zlib base64" shape="57" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+Rqm5jqaOgq1CuQDLoZRMCwAAElJG3c=</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:00</completed>
+				<metabolite_id>f779ae11-75e8-467f-bca4-f10a4e3361e0</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="15" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGpjqaOgq1CuQDrjZB9iM1VWwOkSI7Y/Y/YXPovPk6qjKW3YHZy184rIjdIerO3M+7j7M7vMkx+rbuHFBcyGRVUCiHw3sT8d7VGzkcahKNQg20+Bymvq07++6qoEMWxymNXTJCDvdnWs965iXkcJlTufR2oJCD5+wpz9gbhBxktt13vHxMyAEAqNhMaQ==</ppms>
+				<areas encoding="npy zlib base64" shape="15" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGpjqaOgq1CuQDLs+nzl8Nf0yyvy7w6IFyVLM917VS2a4Td+17tLuXv3p4117HS7LUzuSBfd7K7yUPNB/Yn3vf3rf96WT7CTVzXqwUbrL/9x8M7Fsrg13uvQq2/75qYabUzwv20bfmf7v19bw907UPTpvWnbe3tBR+d1vpnH3Js7onK3r87AHYk18B</areas>
+				<phases encoding="npy zlib base64" shape="15" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGpjqaOgq1CuQDLoYBAgA2nRtx</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:00</completed>
+				<metabolite_id>4ffc1254-049b-4a31-bc04-31e414b73bf7</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="1" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGOpo6CrUKFACu3SWTJVjCGBwAPSUd0A==</ppms>
+				<areas encoding="npy zlib base64" shape="1" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGOpo6CrUKFAAuRgYQ+GAPADEMHIw=</areas>
+				<phases encoding="npy zlib base64" shape="1" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGOpo6CrUKFAAuBigAAC7lG1w=</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:00</completed>
+				<metabolite_id>023bc7b6-006c-4f74-9f3b-27e3cf996aa2</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="1" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGOpo6CrUKFAAuwQjLLSfK/tkDAD1sHy0=</ppms>
+				<areas encoding="npy zlib base64" shape="1" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGOpo6CrUKFAAuRgYQ4HAAAC89G6U=</areas>
+				<phases encoding="npy zlib base64" shape="1" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGOpo6CrUKFAAuBigAAC7lG1w=</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:00</completed>
+				<metabolite_id>40833f78-ef1d-485d-9994-9837eb2d1aec</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="8" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RoWOpo6CrUKFACu9t6DL6yYvtvzxzMKKr36bq8703bJtDZeB8XVMZGSP3kdtoocjs3+y+sg8H7iQ9FcPgfJh2aSvoV8DjlvpQsKH/E5AACKETT9</ppms>
+				<areas encoding="npy zlib base64" shape="8" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RoWOpo6CrUKFAAu42/bD7hlfrc/2HdDaue0H/ZuJ1xatlkctM/Zf7O8OuWCfVKU/fNbEQfsHRp9BDjNz9tXB73/9Vlxv72+Y0vgq1177QF3OzwH</areas>
+				<phases encoding="npy zlib base64" shape="8" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RoWOpo6CrUKFAAuBgoBAC70G2M=</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:00</completed>
+				<metabolite_id>a1b9f07b-3665-4ce8-ba4a-5f454baf9681</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="14" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGJjqaOgq1CuQDrhkKm9LaDVkc+p3MPmvsZHH4EPPM7KQHq8PTuqzDWRdYHWrKuZm1PrI62DkvW/vQlM3h6mb7y9kc7A6T62/VKvuyO5RsKPR82srrkPLULfLZXj4HpY0Pmecx8TtEsp9+2u7K7yB1OXWCfRe/A3OLbIBCooADAHQlRys=</ppms>
+				<areas encoding="npy zlib base64" shape="14" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGJjqaOgq1CuQDru1v32z4Lr/NXseoZIvIqk32nWIq145vu2HvfuidEQP3XXtlX5XYr5o37ef1tji0L75j33lqwe4Tq7bbK8dK/BH122jv9e5ocdv6KPvb2z7/ao27aO9uaLmHxeOC/TUuF771v8/ZHzm9R+V58ln79F/tux9/9bUHAM0oVPE=</areas>
+				<phases encoding="npy zlib base64" shape="14" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGJjqaOgq1CuQDLgY6AwBaVBtw</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:00</completed>
+				<metabolite_id>05f7a5b8-e0fc-4dc6-94f4-9c5aac1048d3</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="3" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RrGOpo6CrUKFACupteBO+RYpR2Wzz6isKFIwWG3Jw+TNruiAwBfoCOf</ppms>
+				<areas encoding="npy zlib base64" shape="3" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RrGOpo6CrUKFAAuRgYwcIDQH+xhNAD3kB3/</areas>
+				<phases encoding="npy zlib base64" shape="3" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RrGOpo6CrUKFAAuBhwAAOVqG14=</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:00</completed>
+				<metabolite_id>207e3e60-81d6-4be7-82fc-148132501cba</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="84" data_type="float64">eNqdjP1Ty3EAx5cr1JV9P5+vh4VpkaZuiWXyVN4qdY6oU6LcrLSMTZutUtjmIWZF6YGQh+QQukRXdzTloQfZcVRHOI8xT7mO5FxyzL/g/dv79Xrfu2hpbGTUKgdOBmerMFmuW6sVzhEI56XMEooEwhS1Nk2bmLpGrU2W/+PhiSqd3M51ikSN3N6nzJoh8hEJ9IL/j8sfU84HSxQDkscbPUzJYPKl8dzejQzK0prOXDUwmFg24YXExMAS+FbVXsBAn97l1VDCYMzB5Y7fyhjEPWbNwdUMruT84Ny2MjAKPLe9fMBAlxDNct8x6BjkOyd9YJBp2yy4+InB6Zt+3+u+MBiUmbpPfGfQ3FBjDnQkiH2mLMxyI2jr/335OiWYdqc/rsuDYLM4bL/Bm8Ch2kEcMpOgqXMie34xQUv7vQFBEkG7eid/m4Jg9RW3JC8dQYTGGjZST2BzP/BxiJFAtqk+YmAHwf2x2idluwmyFfN/rjcTdJoDl2YXEKRXpEtqi+xeEiTiHyLos3p0jjtMIP8qLV53jEAv6wgddZLAOPp5S/Upgq4FRp9b5whGKNRKSyXBkqFxmmtVBO8+lX9+Wkvgm+2dFd1MMIk6B7h2EFRZbs9OfkXQWCud/tuZoiP80kAwnyI/IbWtWUhxIdEQWTODoq6f27QqlIIbGhTfuJCisKRe9msxhbW1290QTRH3VRYTmkDxqMR9ql5K8VTcw21IpsjcX/fZqKA4lKOwOaopfOSqLXs2UZTv284ZlkaRtbJvhVcGRfFxX9WNrRRREpFHgYFirjSynL/b/pMrNEv2Uiw4GxM+P5eCDUhao86nWDanKij8CEVC8HDxhhMUspQiDrfOvsvTmP2HsDgS9H6cyYkFz/WoW6YLC8vD574+fizodceeu/4slBWdtlIxi6GNg1KNhMUWUZjp9WoWIZVR+nglD796PGt6N/Kwa1HrrXIdD18MP3p3HuRhhM3N36mUh4g3vYetx3n4CwRdKFE=</ppms>
+				<areas encoding="npy zlib base64" shape="84" data_type="float64">eNqdyP0zEwAAh3HUXWWRy2WoGKsby04JR9F38nKUObuj0CW7tpHXbEvo1ci8TTNaTsbInFHU1O3SEeVtUsvGnQrhLnG7rlxdutO66l/o+e35VEfFMqLjzc1yzC5R2Bz+WR7lEIkSwPWjeJAo3CyegMfKPJPFY3P+eRgrnc/56/wU1nnO33fz8/Zw9yBdIf1/lhHid2m14d5oeuyksmkkQBrmGlgzXo92/4qpstsh0DQndFtsboZx1rpMbywGva6AQ5ZIcMrBzN/PLgfbdjI/7ruhRNxgqpw4NoIs7cShQPJeSAiRmGDosBbz8/X8KBOxdd0iNzUDc79yyVUzI1jsc7xYfHkYhYdzbT+d1mNhPS4+eKUXQu2oKoqpgYC93/1l/jBq5cGjPXfz0b5Jm+D7WYdO8an7vzXlcDLxIwZLO5BU+Y0aGvoYfSOKm27VDfAoTVOyZ5JBnUqNGRIpYdh23cga7oX72scyZq0Gtjn6hQlqNxi3I3f/GutAJm1V9u6CEtLQGSszWQ/e3/NaKilqBplFmCsvegBjpuHEjumHcCyIlZsSD4LhIPaKPqAAYelos6BRhUriufieY2q4NmZ3C750IEC9mlhV1I7J5KG6nxU2iJrpXK+JcEKuqsvB87kDakz1JppuAwaownTXYHOwj9DuvJUHYWM/UUNz3oSEHyV5vm83I3F6IWpnngSl6aKWu21amFau80UupVCXN36zWwnCLqXPlNG2GBuEn5+tbreEi/xDDDIGwO3g7YlpIsONPDZISimEIrVLWLksQ2DaE+dX/Xqc7LlAWKz3RcmS5S3JYjWuzkpba85bIK+AJd4Ssgej93jj/rekCGxJoi9u1SH12rhNiagKyUc90zKCfCBo2LdADfXCpIr6JuCiAXHu1uH+33chWpKt1rTSUPHVM39qchg7isXzCq0BsbM5VkSTOdqeCriawjEcsZMdV+g9obJfMsiE8wB9iEZcs0ehJf1Tywsi6Ce55SPLc7g8yHykk9LwB8sDV9Q=</areas>
+				<phases encoding="npy zlib base64" shape="84" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RoWJjqaOgq1CuQDLoZRMAoGMQAAdw0bdw==</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:00</completed>
+				<metabolite_id>2b742886-dec3-42e9-af01-a51bc50db40d</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="37" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RrG5jqaOgq1CuQDrv367hyq5lwOEsbiR+6u4na429v9MHMDt8Nr65CG7EfcDjZ/zh/0+MntEOr++rr2f26HvFL9WAYFHgf32wmHpvnyOGzf8+rv7EAeh3zVKn/fg7wOKXbnMmtb+RyeeOStCljP56AWpv5U6yafQz9D6nrur/wOnpNEBVV+8jsE/k2SbeIXcHD58mlGi6CAQwvvuvtuwgIOjs0BZRoqAg4WMkwrZqsJOLA2OCUHaAg4lDv32AoaCTgYTo8u22Uh4LDn7fK61dYCDpMkOKdH2wo4sEW1/ZNyF3DwXlobzeMt4PDaLX/2RV8BB0a9w/YzAgQcnizZ8VU1RsDh+j6729IJAg4dE1ZHPUwScHANKavULhVweMRg+P5quYBDY+TDWUfYBR2qE87M3ysj6HBvydnKnYaCDgBqA412</ppms>
+				<areas encoding="npy zlib base64" shape="37" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RrG5jqaOgq1CuQDLqYO0azTr33tHTTS5fKmXrE3y2kLPnvviv2Ew/ujxTdds5famBNbnHDd/rnvql0Ll1+3r/i+X+++7017DpOZ0ROzbts3lfqELd5y236D+twbG2JK7dV4d2T1GsTZyzE7uU5LibFPLpyx4vq9KPvbO+vFt044ZG95fANjccwh+0uOSZ9ulx+yDxY52tnhdsg+yutjxKNnB+yDJH/+Vhe8aH+Jt8d14YML9lM92xJS7x2wP5ojdP+b4T77+bF/gzK69tsbv/M/sFt7v/282aILE64dsF8wpZrb1Hmf/UH75+Wt63fbp02UCpmRfdb+c57WzADz/fYa/Hu1fgfts++bks/RemW3/WzrZTKvinbbn5gv1f3h2257nn4xru2zd9svz5gW0DzV2D5PmK/vw2dj+xU2O30z/E3sART/qZ4=</areas>
+				<phases encoding="npy zlib base64" shape="37" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RrG5jqaOgq1CuQDLoZRQBQAABsUG3U=</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T23:06:28</completed>
+				<metabolite_id>c78b350c-561b-4d8c-a968-646f2ace60ca</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="3" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RrGOpo6CrUKFACudc79c/cWcjr8PiSk87CK02HmIcNrLC2cDgBzBCXE</ppms>
+				<areas encoding="npy zlib base64" shape="3" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RrGOpo6CrUKFACuY7xWax/+FXRwFV1e/BFILwr+EvAASAMAeT0nYQ==</areas>
+				<phases encoding="npy zlib base64" shape="3" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RrGOpo6CrUKFAAuBhwAAOVqG14=</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:00</completed>
+				<metabolite_id>53438094-d020-42d0-b41b-a7268f651cba</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="3" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RrGOpo6CrUKFACu/vfLj3mbczh8/L3y4yVffoe6rD0lk2dIOQAAivonpA==</ppms>
+				<areas encoding="npy zlib base64" shape="3" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RrGOpo6CrUKFAAuRgYQ4HCA0AxQ+oM9AO7JHRg=</areas>
+				<phases encoding="npy zlib base64" shape="3" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RrGOpo6CrUKFAAuBhwAAOVqG14=</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:00</completed>
+				<metabolite_id>e8d82c7e-66dd-412c-8a21-e0d8ca4323c4</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="41" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RomhjqaOgq1CuQDLraOWs20/ewOMrcfV/pf4nC4v9Uwr+46h8OljIjgK1ycDh3B8/quSnM6pNxMPiekyulw58z0K3GanA4t+SdvOtlwOiybbC3m4svpEJvIp6hYw+kg9eGmW30Dp0MVm081dz+Xg5NDQ7yyMq/DP+u8JfM0eR2U3rpseqrP63DNrSh5Tzevw+H2nm1HDfkczh1ed+OLGZ/DtE0+y4ps+RwmmmrKb3Xic+DPm6h6JoXPwSZLfK9qNp/DyQKZ+jmFfA5ePt9tPpfyOWSbe2t71/A5vBNr/Xagic/h542SWas7+Bz+ypr4a/fxOSScjPJ/NIXP4dPKVA322XwO3nUfbzAs5nOYYngxM2I5n8Mr7vzYs2v5HApUogJUt/A56DDY+024BXTHTPeNZQ/4HNQmv1pw6BmfQ8rBFKc9b/gcdqd5zNv6id8hqmuj3d8f/A4Cns/TKv/zOwAAodSgKA==</ppms>
+				<areas encoding="npy zlib base64" shape="41" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RomhjqaOgq1CuQDLv8ZWj4vAgPsLzislbfhv2r/M/KeB6fnVXuFj6+23P2+154lOPCAdd15+8jp01+mdl235zHzW7lx63X7Ve63ZPc3XrB/JsJnu6vhgP3kuSYPD3y4Zf9PyNb+oelt+6qK90qz5DPsN3OJV2zQDbC/a/6nnlMuwH7qcWuh4/wB9neiTMqnf1ewn57IZlGgdMh+wu1ubxGeS/aHz1Tb93Bdsk8xkV858eNBexXL7hB5zmX2MnOad5Z/XGp/f7cqEy/HMvuXUw6G8f7ean83v81zPtc2+/RLn0stf261P869d9eq6fvthWJOKYXWnrdv37qxvO/PFfuCLbEX7I1P2c+9/aDp8bct9oyHtPZt+L/YXl4yN+3gq8X276QCdBOYl9jPUGGauCVqj73d2X/hkeZn7KWKVS4+tTxj/9YiN5ZJeI89j5vQnfUnTe1nG0/+J3vB1P6SpmTD1rum9gB6QLT5</areas>
+				<phases encoding="npy zlib base64" shape="41" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RomhjqaOgq1CuQDLoZRQBUAAIIwG3A=</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:00</completed>
+				<metabolite_id>2bdcaf78-c705-4765-a1e6-9f3de067b072</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="105" data_type="float64">eNqdi/tPU3cYxnu+E84BxrwwGeqKXUBKSbkqiAi+L4ZRaPASAbMBE5BTBh21UtDKLZptTMFsgjVV3MABUaeysptUQ4ZsS2d0DChmVpyb6VQSHJQgFJntOWfdv7Dnt+fzPB/D9txtO9+mRAdFdVJWVVWikyZJpMmliVK5RFqq1VXrivcVanWs6j+eXlxRpfLwqrLi/SpPD4+NiZfL5JIGyf+Ob+QN+x1zuBtI3oXYwffcEF9zcKHX5oZtsqX8FYcbYrm7di3vBj9rEVW2koNfJ8ILN4dwMLM3pT1fzoFK39iRkswBk/51nzyDg5IR8Vn/bA7qH/Q1s2UcRP4WMrDhIw6MrrLHulMc/JPxxtGpcxzsNrX2nb/IgbMr2Sa7zYFOc8WZZeVgpG1x6dW/OZgzev3UssjBN3Br3kbx8KlKr/g9gIebl/URVCgPkp+VKflyHlpdXXGDiTzcqNOkPsrk4WTTM/FreTyQN4eDllfwcI9S6O9X8+C7pJktMXi8AJeosJ0H+64jBUYTD9f996Xs6ecBQyOOe9t46OxY2HztIQ/xlvHuC895KP/WdHUjEaDz5A9+eS8LMPi0LXtZgAC52ucu6xoBnLNpRtc6AUzsJL0YLYDc/ux+5BYBemOcmzKVAuQYiqYNewWIbJNUVpcL8LDr/FjRqACVDRm0ZVyAm2rL+8E+Ilx2L7B91F+Ea8whNWSMQvGl+R9/sVNo1TVtSnxC4d0eJygmKWzslJTGriBorLJMtq8m2DSXkL8kmOC6UG2EQ0ZQWXAm61oUwV7/kf6iOILzPhu3mhIIqsystRcJphZEe9emEdwyEzc3m0nQ90Qo+8d2gsea67rTcgjWdIdemnyL4LmFugPD7xB0OuNmV7AEk8qm7oyrCf5Vm9fj0BCUfP8gRFFJsDyh73FrNcGBL0KUA7UETzeu72g4QnC1l2JH+lGC5gMfuHzMBF/MvuT8c4ig1vg0KXfU4ytTF44dptHx5YahaAON/oMfT3udprE/bI9t+iKNQ95rv7t1ncawXd7iDx00rqJnfBVzNN7+akzb4/L8P9esUlMMelt2Z9fTDEoOraywvsJgsOjJxKEABm3LSyeagjz768nqHLGH61vehTAGeyx+3aoIBrtlgTtfRDGo9qk5HrieQX0CRMUkMBiUeeKTR0kMjjdrJlqAwVd9xVx9GoOn2M90xRkMyqTscGEWgx24dmb/YQaneuw7FJcZ/BeWGJOS</ppms>
+				<areas encoding="npy zlib base64" shape="105" data_type="float64">eNqdjv07FAYAx2/Z2WJP9LiTbgjPrut08+RmeDzy9db1YkhRnFk87sip5G5a27HnhkK5Qnkqd/c0153jrO44Lrp5tyajaC0Xs2EOURkr9EKzf2Gf3z6fnz4XwqJC98a8QzhBENI4XEEin+bjRPNN8qYxnGhJafwv+QnHDqXxOdz/OivhiIC72gWHE45zV32L+7ZPGXSGU5bT/8bi9vMh2swJJY42vk/7saYCEXRnF4KkAtXrDB53Q+zRYF2RfXXmHMg/Z0Z3VMvB2ndnVuilwM3pkxx9kQKWrff6q6y16Pmbrp8a0WDg47w/VmzE4LUQfxnuUKJupPK10rcSwYlhLlG6DdhsT6nNr7ZBppU0aeOYGIsrlBpyqgaW8n8CtDmXQSjJ7t9elgd/j/H0jzqkKIkhxTSxNWD7Tcui9zRDPPykmOrajAXmUrw64yJo7PeWyrzVuKWTprc9MWBYphecfJcKmqSeJ2koxvRAd8aLU7XIM463CL3OYvx08m7C+q+gPnMrsrp0O4jPHHKlEzpYzoqC54PKwBs8UnLtYBF8FHztGo4KN0d/9bLQtGGp6d6E/aQKrQTawcmnhdAPZj2WGuU4buFG/im8BsL4JWem+3eIMHm2+P1wBXZyw/JidDpGnVIbRvtvYIZFnPdUSzAuB/fGTC6q521cZ5LrQFF2K1Nz9TAFlX0REHcKE97BJPaD31Y/ogLLU3rhm2M+pfm9HqFNQz7B9nwYb4eE2F0KxPdTvcSqvhRsZvPL36RHwLxzYNMC9zCCearQjGUBIGcvuDZ8C5Iv24HofQWisFlV//AdnH6xxswqXI/8PaaYQuc2xGZeeilca4DDmIujeWMrErKN7M+2dq5O7rzuKNAgKEMX+YlOCqrK97np5QE4eJUuRrbuR96GOZXaPheUwc6/aodCYf6NKS9U6492DrOq0e5zXPfQvp7ziAMzZWXElNOFQ5NG9TFGO4SiN2ZU6jU82u/2sKDPFm9Zfa8Kuu+iVKKWMNsVUFGyxa/Ok8EgCXrpSf2wjjXtdNPtha2BTS8/z0Fk9EO/tcs66A/4yXYcbcZWxWD+LmIlmrISe+zMuvC13+UPh7apsS55lMEb3ILU+7sD7s/JQBJbJXrGNsMxismSOTZDNDFXYlhfiI3z7hdloqsIe/BnPCuwGBTKmNKNX484Qsi5MZYOyURqWOHbCyh6tmugwDYN9Lqn4eSzm/CY/Mg9cF8vPugyFu3w78G/b9OsqA==</areas>
+				<phases encoding="npy zlib base64" shape="105" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGBqY6mjoKtQpkAy6GUTAKRgHFAACg/RuB</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:00</completed>
+				<metabolite_id>8f189d1b-147c-4fdb-965b-5844a5da1faa</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="163" data_type="float64">eNqdjvdXlGcQhQEVD9/3fu8aQKTIEUFYqdIiKyVeEAURkaIEgSO9iIkiVaVo3GABA9Ik2EK1YRJEEAEpwShSQsCoEBslSjR0QcqCms2/kPllzr0z95nJdNqx1XmnpESMRBw/MCgyIIJvrsa3DBbw9dT4wfsioiL89vrsiwgM+s/f5PdVZJDYjwz1Cw8S69VGa030tPXUEtT+dzHyR4z+nnaWwZktY7miIBnE/1a9pnKvDIThaZUdN2Sw8Vi/gUObDFRLXxgkdcugTyvPo+etDCYPJhmttmRQJ38jfNyGgcBq1sPQkUGsmezoEWcG99JHLkd8yWDBZE59WCKDuA2h/I4kBiFnE/WdUxi0DlzyrMhi8O61spHiBQbuK8MdjxaJed0lxttbGIxNGIredIr7oQqDxJcMZidtsGaAgXXqtsGIIQb2dgsDemYZ7LoX8jxPikWVcHmCoTSLZy72+0Moi7CQ9qhtCizYgq6PG5RZPKKu+svVWQRVyc8167LYlvOhasiERQNfR329NYv4ZvXz5bYsTkdZlvs7sEjLG6/f4MRibqWL4Y9uLJovaZU1ebFQy5YZtQtkceWpN5OUwiLjkfeDB2ninMvDB46ZLAzzhe73clj0nvSoefyDmJM0LMooZLEifMcH42ssJup1bSTLWGisDBgi1Swummncj74r/uPVdM/dhyz8o6ISBp+z6AlLTozvZSFY9sK16hWLlkNG5jNvWBir3BzaP8wiqfVW/+A4i1bb30dd3rM4qt11vkWC4It3h51eLyDIOeUbNq5A0F3zgiaoEpg0GW9pVCfIf2QWPGJCMFw9MHVuHcHe9rj0w1YEnZ3Veik2BKtkO7NjNxNofnyz+KEjQUF8k6q7G0HDqdQT2p4E9XvyF9j6Ezg21B5ICxfzP+xuXxpPsLxogFz9lkDLUGuJdybBxmW3wjXPEvx8QElN+iKBdECrz3QRQVANX7T0CsF3RQL9vjqC2roSTqqRwFvRJH7sPoHIdyqwsp3gTvLuj5p9BFllH9aVzxKk83cSS2kOQ/P974kch5G5J1k1ShzSBfaB6aocakiIUEqLw6Ajeu0sODjnVv5V7sBBOqVM84wLBy/39K8bvDh843VSOc6Xg7Az0zMujENqnX7CtUNi3oSHxVQCh+qsx1ZtyRy6VrqGh2Zw0LeOFZzI5RCjo1Nvc4GDRYCHpUk+Bxs279Paqxzci53y3/7EwfpjAY7cFN+tebvw+2YOyQMquZc7OOw0XbI++hkHq8zs0tIJDmaxz2ZUROK8so/guSRFm02NjVCOwshd92WLEsXwvnO1tqoU17xkdUUGFJHtn3kbGlP0JPR55llSXO+cryy1pkirXjSTsomiuLZEV8+BIthrz/F5V4pVW6VUej0p6n1PpqXtEutiycYWfwqp6WWf+wZTTAgtnp8OoxDK7WXmoym2u/dbyH5D8eno2knTYxSbt/KjtFMpZvRuF6tkUDjY3zsdc4WCGGQlWV6ncEuLSz9wmyK7qaKxoka8vyvmmkI9ReHk5idW7RRKmnI+BX9QNMkp6i/vEueiR3WbnlK8najGn70UGoWLxn99RWH39IHt2BCFWbl9XeAYheaVCrXtIvF8SXz3CikenBV8L/ot5sH+nzmJhXI8nAm9qjOlyMMvZu+MQlV5KLd00BCt4oHmrCnUNuDhsV2Hw5wpDzMCY3NFAQ+cecmWvg08hKpLvSo+yMNGlZHjI5M8NOWnBglN5bHESUvbs00e6n1qEnfa5eEtbWsW1yGP665u5QOD8vgXzLAzAA==</ppms>
+				<areas encoding="npy zlib base64" shape="163" data_type="float64">eNqdyPk7FAgAh3HjPhK7JpSjyWAoGhLGUl+3Mo5SxlErE8ZtNAzl2oeUHKvwoKnYyVKOp2miyGwhR4mOJyItG61FVngUlWOz7b+w72/vp8jD2/2AH0EsQSyZEhwSF8Sh/ECi2LBoFCMShcXmxHOYMcfYnOCQ/9yZGRUX8s3jwpixId/ewNTCzMjQiJRK+t/J9+nX+c7kq2Et/ehKd5cEgnzLth7fJwliubkY75QKtCpdXzBbZfClpiZ7fkUGh1wkehg1W6HjodTimsOG/dH7D/YnRuMsNexHepcKVKILzy4mx+LCHcaI+GE2FN2zLIPsqvD43u3J6n2VEEjV9jsqmaKnZjDfRrcAQQ7NXJLmVRCU2zfnj1wAzUHdv6stHmmlw8Q08QT4bvHmckO4SF3/Ws3LS8Qk9viF6ZLxXiKp4ruXxVAepqfwp4pQ+KVmWNm6BDyGdmRYZwPq+W2+tIQm/Omxh/KptwziIzZVLPEGJGtrRz4rrkWeJitwefwyPDSpUgTTTQga2PvTOFkDmwcN9SakU+FK3dA05E/CdVHCxdwKLhZexqzmlKfhdbo9TysjHpbG5K5ZEh9ZjCcn1EJpyIwhXTlXehWFYu8OFSXwEcXzMt7dWQGWiZS3sDMQH0qya/Ll2qFr1/WoOOox2mcam6dXyZCQx9SMUAwtqlK6Pdcs4RnziQDV07iV9KbJhSwB68lfz++pEcKJwfqdU2+EVO6zEo0pEeY2qR609TkIJZZQmKuWA7/w+87BJ5VxQFrFzTCHCJb8oWJdGQqMvIh/eT+wQsZcZK3OTVkYpIiyuabOMODVZSU62YG8RFF4JSTioo5VdMpKN1pv7OSlGbbDs8OcvKiig9dOQqfgvQSUE+UdDaUcoWhLDRFQbeHipm4YyHTC+a6bi/SiHpybPxvFaenAx9oML86wM64fq9x2cs0UcbSSnbtKZFFvse1EgL45trA17PhPiRg/k0Qd9DGGzVzk0wFfe3gdfj6UYqyDZovVofYAB7wXnIknVR7F4/bsuC/y9igxEa0vMx3BuyDHDZcwQ21dxIPlfUOIeHPNnS8UoK9vrPARJxMNrgmv1FR5YLMj1gILrPC2VnTpjI8kbCf2uzJUXKCSplOe3LYd5L7lYwZyGaiPCepef64JTx1yw8jPmviFKntxzU8CUc2h4ecY9fjjbWRSd6sDNmxsbBYdkcRKRm/PWBQBRZlHRv8Z6cZCaTtRXb8TXF4Xw8OtHv7N23bsr1TE58aO7oxZAkQvrzmIYtNATxS6swdtMZn7VPbSUBsGHHoVdVqK0IPpgcWvfqgqMzPyn5aF2b1Sp6x5BZisfvBkKZggk6m1SsmywkC151yC7Vu4BUwxBxzvwVztt9AWuRGU79zO9u0LgV//SY/wh/3oqL2izvbugtKYmbSz93E43d1xXJIzgr8nqirC5n1xgGM2khlHgUm6cZxB2QvsJZubG5Xqg1Cmv5lu6Y4gikVBvd4uSIr81812K+GIvA+/NeUqymdlQ+8EAPpiJrI9r5qg5yz2YuZ1My5/n9cyUUkE7e4sT2+Ajljbr7TohWpk3O+l+wnrkMYgC2ihW1CbQ8x13iuBwPrGABmBNKYDbjz8pCwJTRkfeY6dHPjJnMWldxp41/dej0wgIz5qU4AnQROEqifjEfm30CSXJycYakC/2TyZRVFA+BO6ljbVGAsdS4L56uvY2ENnBrZcxrIogroiRsRHyrzxaII6bhcXfbYOOIVckfb0YrQHqG3q4jRZPZQqR6c/anYC6bb1LqrlGJTsRwsES3aQLD5deJM9in8BZCZVKQ==</areas>
+				<phases encoding="npy zlib base64" shape="163" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGZsY6mjoKtQpkAy6GUTAKRsEoGAUoAACTJRuF</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:00</completed>
+				<metabolite_id>b3ea6621-d4a1-4a6e-b706-af31f0c9098e</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="230" data_type="float64">eNqdVPk/1Isapsh895mJiqRRDUKlxieReHB1SgvlCi3WLHHKMkNFknQtlUpoIXGyJZ3RQqeUovWOFulQp1IdWStScYeizpnzL9z3l/fzPM/nfd7n8/7wZq30WOHmra4WqxZvvDFIGhhtbCMytg1eYGwuMg6OiJZF+2/xjYjeGPQPv9j/Z2mQipeG+kcGqbDJPImF+UxzUYLo/y7yrusYp+CFPOxbPTWhzJuH++qauVQYD09tHpx7FcfD+RlPv189wUP/dQ2z/iIedrd+ak7/lQdL17L4yt94CFqqfOzcwoPn+9aRvi4eXm4/12o1zEOJeUz3aYKArpuMAUvAZUQveYougUYNc0fLKQQa5lmq09MIzDryqkNiSuDVek+rr/MJSN/onnJwIPDXg5hl/OUE+muTl0WvJvDER9/i8mYCilsV/NFIApO6S2XSGALv3zWe2ZxCwCnMy9N5HwFPd5uRriwCavFCu+5cAncqSU3DAgI3hgNYi1ICc4v5HyZcJOAnNxlOvESgJaRJGVBLwEDgsH1CPYHEB8cLF/2XwDyNKm7XQwLWdueMO1oI9MycLdnTTUAu84yO7CPgOm5biNtnVZ5Sg/LpSgJZP5Vy6T8IiCOSd/eok4gpTPWOIEgsvbV1qYIjoaeUvX47kURkm42/zIDEnB8nAv+cQQK2w30Rc0nMT9wQJbYmQVhlHrKxI5H8Ilsvy4lElOLNl/rFJDITky8OuZD4T3iQ2yU3EjO61moZ/ZtEfm2zcqwXCe3Ha4YjfFX6T9bTJEEk6nqHz9aEkeAq499aSFX7bXtKXm8lcX3xjdKJO0mkbSKyIlNJKOmPDiMHScQ+Tam4nEVismda2oVjJJjPgUVL8kmscRnvUVdMolx56HT3ZRIZ4Vfi82tJhHjJ93MKEsKZpq7fH5E4GvIov+F3EvdNxm7Lek6i98Djtj/aSLT6RR3p6CZxVpx0QtpLwlInoUM+qLrD5KGxT1gKFTkx1cnaFPxEYp54EoUob3OR0VQK7lH2mSvEFNats9JcM4eCon7GhQ/WFMprvV0aoZq7ol6tXELB2Dan030VhWGeOP+TB4XwGzcVhWspGF1Z/z3Dj0KCs6PX8iAKwXHHJWrhFO7m/brVN4rCYbrl27gYCtO0BycvjaOgXJe3WTOFwkv9NQHp6aq5jbe3B2RQKJGUXVuRpcozjuo9kE/hCZk92+EUBZd/heycd4bCvZd8m6oLFOR7RTtKa1R+E8Tf5XUUvtn3Nhs9pPBq/O6WulYKOhuCJxZ3UHhr91xDrYdCtovE50I/hU3ZS3XSRihcep1ydvQvCgXu+sK3GjS8J5w1iuDRuHzMTXqFprFsizXhx6chWpjw5RdtGg097sl9+jTeVaQ7/mZIY8AqLvW4EQ0LZXRUqimN1vfN+1skNFbfHIyItqOREyKa1e6o8jVaqf3Mi8aa7bbTE9bTsGv6OJPwp7GpXjJnZwiNjB+yRX+G09gmKujcGEnjywhP0Sel8bPJ4MmkPTSkFVMf2afR+J/Ovb2Oh2j8/qzE3jCHhnPYkZviPBrnb7ePcBdplFp1VnfW0HCaZpDfV08jfLC0kN9GY2VFI131gUZAvWh1bD8NfWe5Q7mSxop23uwlI6qeKTjZps6gaebkqy/GMcgjnqOAYXAqGtmbBAz4boodKw0YyGokJjwjBgt8p1pcnsUgrlNL/s2SwV6B3G+utQpX3ns56swg/+D+8xHLGRg4xKh9c2NwQJxWpeHNoMH7upWHL4Oyblv5rDAGp6tDs8/GMhDGicMKkxgUdTSu9c9gYH5cvdipmMHoYIznSTmDcyF/lIVWq17ac/F8y7sMFPYe14YaGJR8qfJMesIg2DD2CNvFoNmtujGul0FujYbW1QEVX/6LoYUmi4YTA5nXKBZJat2p1tosjm7ymvNAn4X0g/eSQDMWrDJNLxYswjy+5hV5sNBT33D7WCCLReENT1NDWQz1DyEnlsUW/8m5UQksfK8qxsTtYdG20PfOq70sfMzWtdvksvCckFJkIWdR1TSxX3iFxal4q7WHr7MIdgl1vXiHhZ/tPRxuYJE+f5/91CYWMh+Dprrmf3wF/FtvWBQmZ7sFdqpwkkn91hEWOjV5s6VqHPaVUB0fNTlsvuvyVKDLoSUhNuShIYcU0zPPtcQcRms15h+04KAwbPe0XcUhfU6Xxa51HMZkhjo5yjiYr+juH93BQWS3R3YkiQNVer/9QyqHrMUeiVEHOVT4nBmOylb5Cd0b9I5xWG/W8yyujsPQlFVp/e85+G6ss5So89GVKOSZknwIho+uyskT4J3XgqNF+QJ8f1E9VNcrwFvJsTizAQHqXrv7BH0VYMasSeIBHSH2mu06I9UVYnqtvVp2sBDlBw7UTQwXouZzgB2/QKV/1eHrlgixaPuegcpPQqTQHk42g0Lkmmk9e20wHn8DgUb+0g==</ppms>
+				<areas encoding="npy zlib base64" shape="230" data_type="float64">eNqdk/k/FAgDxmcoJtcquQqpTDS0kbKu8ZAhRUQScqRmjDtmkCJHg1A0jqztkCYzJlokR1o1qXStu7SxJcuKzBKiTVTr/Rfe57fn+3l+e54n33nf7j1eREIsIV6XzmAfZumaa+taBprqGmjrBh5hRbMCIvyPsOiM/3H7gDA2Y5GzgwIiGYteb4uxocFGA+0T2v+3ZBzmqMvmxUrweFxUouxPRvlUk+2TBBJcNdK31oYT8VzFbqasUB/PjOgPvrYboc/CJeCwkwNao6djjvyqhNedLtZ0Mhm9N1MSQw6QsG9NvOl6HQmMyer1GTuRwQwnWfq+DoJSl+e9Ag0KfGNW517SpiOBuhLFVsHQGbKx/HHBHt+i837TFxbAhXLkJf3CNSTwFJ8WCiqg2S/zRdY1BVq1I27frx/BpjCF3l6ZVHCInxqNZ09ic2LkRF91DgZHbAaqXh1AnsXaYnWnBJA+5/ucrssAljndSRxh4Zd0aoTK0pN4Fys+IdkvAMf5glmcFhlpsbIP1c1qUXnZTLu96DLK5Je8zyXVw0yVV9CymE89az2lH3Qb+tSJYoOySNBesNbH15zHwk5Wi8vfJ/FIz3dnKZUDQw9zJ9ruo5g4tNJJFJKEPubyjwpZHCj1f+/OjkvAghnbsjcxC1+sVOMrCDGwKzfldP7NgYzjfUJDzkWkM3xX0N5kw66iYn54UwWsej9Q29/n4XZF1PgxQT6qKoWVoe0HkTG7eTTrcy7MJs+NPRPexqj47WzzuB8W2rsb23q4aGPIRyuGcLBj3b8F9j/ycO47Q02i8xRGvJNjIr9JQGpCS+fSVzZcCEzzjKXJuHc+Yk5YEw6awi6jYLV4SF6JwJodUTg3ZKRPEP+E1bixhO62AVM1HQO3pXzA7yWuVDBmgjUZust5XRREFFs58SAHrc6x3DlJZxw3SFC5On0Kh/lGLrY21yBH3t59sqocb7z4AvJEHnhtOoQs7WQMubp17MuSwNAuy8ILY1Rsd/90Ufp4CWaHt9Y2SFYhZ57hWxB3FELebpp4pBInTwRV1BQYQjha5/1MRAEnzI52U/E+uMRB++qZNsxuK64fDqqHaUuUdNKlFrRpJLuQF17gWohp7axDGfwfn3+hKtOCGBflyOC0Dig3F1yekW0GsePTki49PnR0fXLsNG7h4acn45T5Y3C4Y0F9LFOCkWN/fvbwu4cnU/WMf+Zuwucxf3St4ApYVTMJHtwGPMt0yrv67jRG6r+6ZX5lQEv/w7+Z7dVwCKZYzNz8FcNzjCthCW5Q0KdQH8jfh8PhsOc+loUITFJdXiqIRGOjmKmiWAndNM7shg4OPlbUzDsGpmMLZ0blVT8HDTuE8V7+aTjtpdI0ZZWGdqHideEfPHgzDR4EHYxB6g0/ac/ZU7Daf81m29h+ML0j1kk2HsXkzkblOttM2HJpjUkacii+Klow98nFphtGnt/l00Hx0tqjcF0VgnrRD48X0mC4zWVj2oArHjx9VFeUcxyuojijy+NsrHAK+JYvJON0FG1Lj2kZnGTPOrwzkMK6kYVrUg8D8HZW3CiIlMSzbIvVzcd3IKQw38CHuRcbX4sk48L24CXZWUu+hQbKZosUNVYsyFVP5cmvqOinPfGM5HIwVG4QDIkVkE1hqVfGG6P9S/jo7+d9EJ1R+CI7pxrTd/ruHE3igzs1pnmRTYGz99l9D4nFcA868KHHyx6dMyZ+4YkbQW+akSEyT6NBWpbJmzi3uDftyTheBnT5kVJiuQy0tdUo2IkXfxAmdutSKwF/YmXqXTc28l9G56gzQ+GesY1UctEBhwZFItL8ISTlmcQH2+/H8+0fBor04kGSZfU06xtjdMgW476F8En/0uYRpoxQV99sKvsBrsjRGJa7G/HTG6/b3rcEoEfEtpr7XMQf9l6/u92vholozfvSsFok27SnkaT5sMg67B9yjo9bevq8P5XvQbFoX+Y/j7iw3NAmGHuljAWiQ2pzHRuTqVc0qGI9/NxecOIuTxEbz2iypu33YsWpTy2ut/zBdZ8M0hx1h6Gs/JlIFTrEL0olxzcZINsmc8OkuyHE0wd+UJboRmznoHZ4dxmub01eflCzDJ2aanp5gwLcrK9k5Xe3Yn5Hjsru5Q3gKJw30dXShp+/+dPqGVOYv2FQuz5vRkvlodd/aZmiay4l44vRHhS3WvOaSvfCylcnwpJLQvWqVevz9yzFpE7o+hT2Njy0/ppCe+uIJZ4e7R3Zy0FLb7ozbLIWWr+Ju6QH67B6mZ9SYhwXWpaxmX2eJXgl0qnhny3DZG/PZmu9y7i/dLw3V6Zssc8eygovazQLdX5Wy1RH6ywhz0NaFT7z41GBd1WhVOQpVxonAXrwR9M6JhHWvfwDMkR15N4aGH5XsRThwd7yBDdJvK7vdLRIWwd7jQuhZ/XWg6OYRqGVD8Cxtsxx1wUSBAX0QOK0FOZMqlOfn+nHo0pffpOSBuroQeXCvlXIdHlE+BhEwH9bfGKI</areas>
+				<phases encoding="npy zlib base64" shape="230" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RpGxgY6mjoKtQpkAy6GUTAKRsEoGAWjYBQQBAAPzRuA</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:00</completed>
+				<metabolite_id>af680e2e-0b0c-4732-a96d-73ed9374244f</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="92" data_type="float64">eNqdjP9T03UAh9/v90eUcJ8ttY4rWO2suYEIhMYx0Pu8TNuhgofCrg1UnDDCOwc1IL+10lNKCTUPCNYZx3UYAXqDgtCbU5YcRjBJoWblNqthEkYGtaUHW/Qv9Pz2PD88NZs1mVk6St4gBxWFhrICkyJVplhdlKKIkymKSk3lJn1Jfqmp0PBfV+v3lBnmelmx/jXDnCtVSXExcTKz7P8T8biU3d/VPyNUG6efmemcFf4xu++NKYLCgTq1pL0yKPx9TqxdVxcUgke/SiY9QSHt6mJPfiAo9P2SufVlfUjIOHvDXl4ZEmqHsmO3WkKC60jTxkvtISFGOvb6xUgCSXlYVfJygsCp6ZT98QTzbE/6J9YRTAR2xHZnELSG3xH0BQTL1IHRTXsIVljrn4g1E6zufDBScpjAZ6+w3KghmPp6i9jWRHC3SSu/1D33vS1PftFBoHG/UKJ2EhQXrfV0jBA4Vr7/rvU3gp2ufZpdfoLHVDmOCkrhuLos4lklxc48HRteRfFI6Bhfu55if6nOdS6H4lrDZG6CgUJbsUS1sJJiRqk1V56k+KZx8wmbhSJh38Cj2WaK6NPOpDOfUpgWfLeG66HYPSlqr3JQtPg9l6/3UXi3qT95apRiR/p86aLvKRo9f8R1/ESR7jdGmB9QXEh3zJYrGepyG5Z2ZTC8knpy6rNshufbuANH9QwxD48legwMzlv8IrmR4eBQuM1dy9CT2mIebGMgRsPZQA/Dj0f2Dgf6Gazne1+65WTwTnyRu9vLEH7TNXjiZwaLJCov7B7DqDs+s+4hQ9K0Ye+hZA558g8Hz2/gwBYLt7flcLiyvjhk1HJY0Gff5Cvk0OGvDSoHOIxvsA+sdHJ4u9HsGx3hUFWt87X9ycF13bIqess8XB7uPSPyLoRLMZGQZxehM/LazTf7RZApJsMTfSLkfySEDr/FI/20VNNaw+PbtCvSv+p51Ed1/z7VyEP1Q7Nm4xCP0Jpjd2LGeDQncqWfj/P4Utbg7prhkZRS0tIVJsbdX9N0yqfF2J5vbY3PEiNClRVpzRbjeIHtuYJ3xJBHWSfT5ktQkTnYGx0lwavv3f/gkEyCj4+3eavlEvwLIQZa+w==</ppms>
+				<areas encoding="npy zlib base64" shape="92" data_type="float64">eNqdj/1TywEAh5eIFZ15SS/XGWnfXibMS6vFZ0VdKjFN4TqVVrrK0maTJk5eKnPUpfLWvHVnotbSlUyxq20pJiTtejFvCXmdLjNv+Rc8vz3Pb09x5IY16zZZkcQkCcFLEiYKCH8qEZDMJOhUIjlDsFOQwI/LEPCS/vWQhHRh0lgXpiTsSBpzDz8G3ZNOzaH+P7bOvNKi4TgfGH1Yam74fsyIm9UWRg7Ax3Iny4hdFqxKJlI7Xx9Ekz2jPzXyEBxkbhmVj7bDEGTWvNolxnmPeP6UP0p0uBBN/tPy4dTSUCDdVoySwVvVvezr+KJSPCPZ1aLJ1OU+aGrAuC/yZp/o46jxq7sSbmjEnShFKkIFMD2YSjhPrsNAn60n90kOyIm1len6RqS0bmEty7oL1rm9P4N2l2Ipz2845Eg9KhBhfpqsxpnNoWJD3knoJle4/O5T455XVUmR4w3EuEYmuDFbEKZ4bk1Tb8f8S9/ZcicdZGkb2PpqDlx+faXYVGrg0rPSwbqXi0+m4Ybu2WO/gXmxBRFHEH0yu9brVDB2xS6oydGux2aDrUjJDMdI+2F+fJUQJNc3VvvIYRC96OaVte2G/Wg9Z0J5Ls4HZVtmnzgAyzH7b1TNKjQ0NvoXOsnwkhkjMTsuwrWHrS0fp18AI+5glEyqwZrH45IvkjpAp/rczx6vxUYb9ln5Mh34l190Lc08jaO/5aw0wz4YKz/0Hws5B4s5wrJAGwtoIWOrejDJ+T4pc74eiq02gXVDt1BGLBLyrpahS9Hj4ZZzE5/V85h9HWK81VIevU7VoLCirE3lvBaPI1wdO/XXYTei6lOUK6Gc8yS3PssPruIL0uVyTxzdsjxwVOINmu+nlvVzOTilX6Ub3M+Ag69Yu3YkCDRuCE1q7Q5ySv6hfu5i9LwXxUfNXAK93jcmXclGMFc0NEAR4XQ7QzH07g44RVXGs4Ya9FKkg1nd1SB7PZSZMgUw/vT882unDv2WovqwiirkDVivriV0IHdS8zt/1GAbe6HEfigTtDkzvRHcjNYAdWkAmpH4nM5N2+MGlfl2O2OFO1ZL/N8W8udhr7dxlBPtgZcSSiorl46/9rd0yg==</areas>
+				<phases encoding="npy zlib base64" shape="92" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqWRjqaOgq1CuQDLoZRMAqGMQAAUhUbdg==</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:00</completed>
+				<metabolite_id>218e323f-ff4b-4c3a-b297-22ac7424a428</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="78" data_type="float64">eNqdiv1PzHEAx7+f7/d73a18b1KsSSeWu45auVa42L0Tx9miG52Zp1LX9cS1q5VK87TQzO7S8lCc83CdSqInYbWpRG4TimWJCnmIVtOUWCf/gtdvr9dehRujIiK3ESqDypHEadNiDRK5t2Rl/HKJn7ckXm9IN8Ts2603xGn/dWVMSpp2uqclxKRqp9132XI/qZ93rvf/49zVm3Bp884phWfGcZnOOKXQJJ8JbFM6FLJ46cmAKIci5+JwM++qQ2FcseKYqdKh8C+2GS00hbgA84Ywfwpq1a7cHBmFTq9KrRAUXjyzszM2UFjKy2rfr6ZQWFnhtNJIYTBQl2W3UJALAt8WVFB4xfRbPt2msKlpWB7dQKHFYh3a2jH9zeOS+H0U3POmOI4QeKgsi3juBPnn+cYID4K7CwM8R5cQSNeK688HEISFdTuiggjkExq3vnCCDt31nC35BOrTiwvspwk6+UmqzHKCUtOh7it1BIKXtoVj9wjy7swddH1EQBf/6ZUNEuh/pbS5CmmIVTV2bg6NMWr7+POlNH6mjw+5hdJo2ZPeH62lUT++JqTZRKN94+rSz0U0ngxwpYISGtKoc6qgVhrfC1oL3z+hkZheepL9SqPXXPIlZCaDVyPBH+Z5MFCF+kyqRAw2qR5Mdixg8PRCY9GsRQzCPTO9xHoGXepJZVI2A//RdZeqixg0hPyK4MwMarouizaXM/AZ2Gutu8XgwGuGAsPizfr8aJmAhVgaefSyiEWt+NmppgUsvs6P1wXnsuj9/S574ggL/RlNHb+ChfJDTa2vGw/W2Ia5PQd5MLsmDEbm8eDcbD073+QC27cJTUsWh9j7ZSNV1zjMTjxR1WPjcLwm46HgJodUA1uX3M2h/eMXVkSEaCxzWXXWSQjl4x2PQzkhym/o0mKDhRhr+FHhmyjEgI/T4aJwT9AaoX+1lwh/AbqQFT4=</ppms>
+				<areas encoding="npy zlib base64" shape="78" data_type="float64">eNqdiPlP0gEAR2Fh92LW1irKfWkVZLhVlCDJPq3iykwMtTCCIEDmLAyKsmPVWmjrMFM3MbO0Q90yXSEl0mWAlMvyorIym9XEdWI1ssU61l/Q++XtvcLVqYlSOZlkIe1maHXmTSYGj2DE67kMFsHQG03bTOotKqNJq/vzheoss+73NxvU2brfzeRwWXNZxF7i/xmbM4t0ZWjBHNTeSI025IghEQkyR0yOxcJCFTVcBiioSa0dJatxnuuquRdKQBOFoEV+YGHijvCtcLEd4eqVEd00AW4GKgYTBvjIrxEHxqQ5sHJh65trDenIvlUo8JfbQXnKHr+/pRmliuWBA28dOJgrkKoyrsA3/8m47KU3YLk8bUKTyA5m8mDPKkc15mUknqs43wz2/c+Kg112XOgjF3F0N3F4s7BMkufGWtrMPRUioNbnG6U9/gi9BbFrSuuqUKlsNPUd8OKOIUROGetB33ASe/ZuPjxOep1IuhxCVudIfYoFXkraGErgDA45YmJ2Srk4mSczl7C1GEhzWXjBZZjBnzIvpFcjdE2/vl+lA2NbO32PUo1y40fDvlILphfEmU7npyCyO5O3drIE1nRJy8TixXAOWDnPjzIRJ/MP28RnwNxoz2FGiRH1wGZUTvKi4NiKnuAxN4pkR17NHHYjKit84cRXD3rjs8gdcdfR5R91yVXlgbx8B2drzQNYB75GrrDdRfEja5d1qg95iZ7R7VVOaE7faz5xyot05aKPP50Z6Nk5af2PvQ24mDTevK7xKp4JL20861OAcCeX2+liaHJ3UTUGGZT9/m+0/lQsq3zN++Cahc4XLSXd3wnEVB8qqv9CwC73tqFzM14WPtyQG7qNsk/vdbve1YOnSZqyvbcOtW/cwYgldAx5qSPXyC9jXXzDUPDzY/A3Hc3vaKvDYL0jeoIvE3LbucPm6DaQ/vIJ5H/+BXZKP48=</areas>
+				<phases encoding="npy zlib base64" shape="78" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RrmFjqaOgq1CuQDLoZRMAroCABYhxt6</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:00</completed>
+				<metabolite_id>6b9fd1ba-d904-477f-9f49-a8dca5751697</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="60" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RpmBjqaOgq1CuQDrn0KCwQ8RP/b3/iqeXT7g//2aqv1skL+/Ldf/PvZu7OcDA6LmUtUipIZHCZslpAUKmRwiI7O3pBfy+DwK2/lC4lGBofLk9wWyE1lcGiXUdGvfsbg8PZI6Z5pHxgcHELSTHN/MTiIe3Ea/WJmdFi0RHC1pjyjw5eTUyUVfRkdwib+d9obwujgFW0lGxHH6LCp8LR7WyajQ2ZnbvLXIkaHFZFl9wzaGB3yPs5vmNzN6DDzT3pV7mlGh0Cb/2sjbjI6+Pywqil9x+ggpb2iVO0fo4O/tnDGfXYmhzcrRIxfBTA5fLfzYDsTzuQgzXTp5tU4Jgfugs/37JOYHI4fdKrcm8PksKR4Hev7/UC+WIXpgrtMDpuKbMw3P2BymPD/7aOVTMwO7HzaPJF2zA7/AibNKvBjdug67/K/I43Zgf/p0tOvcpgdXi1dbMy1idlBqHqvl+NtZgcVCcvb6x8xO+wK/9fy2JzF4WGb+QJGGxaHcBa7lYZeLA72XTn+a4JZHC5dnPzQJJLFYfv6rZ5NKSwO22xyjlxIZ3GQmfEwPGA9i8P1H9vMn1xmcZgzcVHw/nssDhcX7zzL6cbqwMGZv90ukNXBkivj5NVEVoelSYrFWhdZHWY88pv05zCvwwWfVpdd6nwOGbunhZnq8DlEmzU9iOzlcwAANxDghQ==</ppms>
+				<areas encoding="npy zlib base64" shape="60" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RpmBjqaOgq1CuQDrrvRV4TlVAzsT6Sm3rxSZWB/7o+uXWWGrv3urP1yjkx29oY2SX7ytvr2ce7TGlM+2ttXuy9f6O1ibx+3m6fx0+Jt9naGD6edfLXd/pkh6z0LxZ32m9dJyvJK7rV/2OeQvzXktL3jJ2+j63PO2C+qDRfn2N9gL9Wscn3i/Qr7RrYL51RT9tnvKn2pLdG43/6DukCZkt5N+8bgvpXvVh+xD+3ok94gX2uvrpqjYrBa096C5cAhPc+j9vHHhO4pHzlm/3K2atWXz1b23/OW9zFZudhXTL3od9BEyV7QZtnR8GXW9kyeG7OYPlvb/9tV3RQo5GTfcY9LpiLcw37iYg2/alUT+xM83ue/vHW2T3lnzl7fUmd/85h94ArFRntL95J4vR+q9kFu8yaZVTfbh87PrTwiVG7/Zcu9cttlvvbfjp49klrqYN93zKH38cUi+6R1PQsVDly2v2Y6e8vME1fsl/tJ251Y1Gu/LVx50zuzs/Ztb5KldradtVcsk+WuPnvW/svcPVZzK8rsX99guy31fo/9jiNXmgsN9tibqCXZd009bn/MlP+/XdQx+zT25LWfznTYc3RL7spMcbNPPbk/lvlok72YkJj8lx+19ladL6NOJlTZl/m3nb3z54L9iXdyk5q+3bY310lJcLiz3n4Gu//tvWLn7AEG9vYq</areas>
+				<phases encoding="npy zlib base64" shape="60" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RpmBjqaOgq1CuQDLoZRMKwBAM/EG3E=</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:00</completed>
+				<metabolite_id>198aa0e0-8c65-44fd-86b7-a1a540841dde</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="15" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGpjqaOgq1CuQDrr6vUUwyVWwO34zdPCY8ZHOYk8dhXx/N7rD4E/fFn5XsDmxrP7d8PsTuEKn4M3fNeXaHzdk7eWOjORwyZy1bxb+Rw+Hr3ysVL9X4HLIv5E0qPyzocHj9xbA1/EIOMu4eS1uthBy++R2vTHMWcgh8ZnvCPk/IYeXRBT0lu4QcAHDVT3k=</ppms>
+				<areas encoding="npy zlib base64" shape="15" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGpjqaOgq1CuQDLp05V75k7pxtv5TpjaDNvn77oPMr7jc63rV/Euj9liH+rr33FsM1S/7ftxefkpNd9vy+/cN/Qk6Pv8+x1++SFk5+3WvPxAAGDjWRp951uYTZn2Awe/P/3QX7ZeanhN1+n7f/rTUjQ2rxefs14hwZ+qbn7G0/pQvu+xxgDwAOIlP2</areas>
+				<phases encoding="npy zlib base64" shape="15" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGpjqaOgq1CuQDLoYBAgA2nRtx</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:00</completed>
+				<metabolite_id>32d2ed2f-6558-47c2-ba4a-0612edad35c1</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="62" data_type="float64">eNqdjN1Lk3EcxY28ac/v+7TIyspqhfooTsrNXsyhJ0VByVxkLCOT5TZnmS/PyuXLLLEWlkLmhbJMM0fgqJyo1ISGGBK+RIV60Y1Z6MWcFmkGWmbrX+jcnQ+fcxpOnE5TZ67zK/ErF3R6U44oHJUJKsMRQS4TDIXiFVFbkF0o6vT/eLI236T3cZNRW6T39bBDCnm4XGaR/X8kIWFN9VavBIsr2vMlkRz6w693ZEdxyLPFn5k3c3i346SmuotDekFIf6Cbw8/tMrIPcXAWfSxeHOcgf5ayWrrm8xdUQbUSBlPueEzfRob536+GLfsZHjiqgucUDC2u6YvSOAbnloT4A4kMdb30SaZn2PyleJsyj8HmHdSMVjBsmJyLbKhiUI5ppqtrGXbuywjqucdgHMyXhjgY6HucMtHJIKYqPcZuhuxz0olHL32/TQHt6QMMv/hKx7chhvDLz8X0GYaasPuaEX9C0lND9F0JweuonAmVEszyH5nSQMKUujj4hkB4nLfUpIgl6BJYREkqYW9bn+n2KUJZTUxUwAWC/ezV3twCwpPB6k25IuGN2790towQKnBx1puEr5Nrx5LvEJYfLnReaiYYzRl1dU5C2shB3VIPobfCoulyEdqPt47dchN6Cjty4ocJ4gfuRfkkYWWl09I6QxBGTdzrBd+OlTVO/CFYaxQtA1t5vFdF96ljeKwagrj1CTxsWe7lz0k8ssxvhW41D49randnBY/YlOTGcSsPv1mVC808Dl/zTO1q4xFhd+6p9/D4C5hu5Lc=</ppms>
+				<areas encoding="npy zlib base64" shape="62" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RpmRjqaOgq1CuQDrq61r36Fvlewr7v88/fi6EB7zqi/fU4vjO0lav94nLZJsS+WVLFU8p9mv3paA+uMVavsL2Trm3bfnmC/NWvho9cr2u07UsWORx1ZZH/OU2DdmX9b7XfOYIhj/7fcPm1reLL1jHL712LXX021ibLfw2P5p6HO195H1+uGyQdH+8DSnpWBzYftLWZfdju47oD9msrbJa07T9ufLKrPZZu8zf6N0MEtljFb7U99776bYB5uf5qXmylYdrP9gy09odyRZ+yPLO35IznppL2KwxnDJ+2P7SdOmVX8ZO4Ze6+YNzO051yyXy654V75qyJ7w8pJ0q7Wx+wl3jy5eiThvH1r5uNdde/v2gvotMrdMjhtfyT2ynYezlB7j37BNz5NnfZR8lbtmqYT7CeX/7ryy7bR/h8bB/upIzb2Ey/zrXio02BvLnlB59HSJnvNfRcvin7LtK/mPz837Uqz/SeTe3HbLTrt89OWHeXUCLW3eqy88lzGYXu7+ZVtTPsD7ZvSFmb+nHLA/ujKw3un/N1jv+FDx96FCjvs93Ge/Tz76B77/eymix+u3WafVjj9k+qHTvvQEy8Uc25usb8o+pBz/dyZ9lwi4VXfA1bbJ93bWrbX5pC9Rczjfa/PLrH/E/U8NoF/vv2pX8s21CxYai+0cud3oZwc+1fMnxdkbF1rn8PAzOfbscB+3arv9XpXZ9gDAAuyEYo=</areas>
+				<phases encoding="npy zlib base64" shape="62" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RpmRjqaOgq1CuQDLoZRMKIAAItWG3M=</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:00</completed>
+				<metabolite_id>743a005c-3c58-4cfe-9c0a-e6d3dcf1a762</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="1" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGOpo6CrUKFACuPys/XvJN4nEAAEfWH78=</ppms>
+				<areas encoding="npy zlib base64" shape="1" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGOpo6CrUKFAAuJgYwcAAALzUbng==</areas>
+				<phases encoding="npy zlib base64" shape="1" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGOpo6CrUKFAAuBigAAC7lG1w=</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:00</completed>
+				<metabolite_id>5c86969e-7b7e-4103-b088-83c9b2ae1212</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="1" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGOpo6CrUKFACuw181YvoPCTkAAENSHzs=</ppms>
+				<areas encoding="npy zlib base64" shape="1" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGOpo6CrUKFAAuJgYwcAAALzUbng==</areas>
+				<phases encoding="npy zlib base64" shape="1" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGOpo6CrUKFAAuBigAAC7lG1w=</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:01</completed>
+				<metabolite_id>7eb8263f-c2a9-4940-81ed-108f67f85151</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="77" data_type="float64">eNqdi/1PzHEAx8Xdfb/fz9c8RDv0XXdWXLeu0shxTnt3lNGDk2rV3dUdXc5Dd/qWXFcxoYVMdnkoMioxzcS0u5rGKtVUHueH8xAbkcI8jNY05F/w+u312l7O+KQ4barXpPxJhbJMc+5mXqaSytRZy2QKqSzLxufxJmuGjc80/+vRph255omeazHtNE94oFKpkCukxdL/hyxYE+jHfxci3S51D+aLkBB5Rtf6XYQQq09eoYBC6V7PkGkxhdYP5eXyfArVzkVLD1dQqPfuGyBNFCb/eS8r6KFgdLhmHXxAgd81I0TloXA2VDamHqVQ6/s0onE6DbXvvq4LgTQqUg2vfUNp2PVy1Y0iGkXbqm6NldLYzwvG+o/RmFc8O3dVPQ3/nMQ3v3pptAsr07I8NLxjR6ryRmh4vfqdmBLAQD5uRlMwg00t6Wy7kgFdGP7imIZBb63IIYxmMBh+L65Sy2BhhK0gwc6gruFqTX8Jg2vuvo/+RxmwYlVA9WkGcV+CFOpmBiucrYVDnQy8UtqKnA8ZNL/c5yOcQjAemqzfxBDoCzQXCqYRKGss2ouzCJpvvi7ZLCZojI16JPIn2H4gtuViJMGdZyQmMI5gr8u6SmWY+L7tdo6aCJIvrb8yYiEwB7iWrs4mMFR7KzrLCOQb44XWSoIfAnHxcD1BTUlqSGMTgWDuia67LoJoz+XS5R0Ejpl8mGuAwMcQ+04/TFAb7v7kF8YiIVtXUalm8fNJ2+NTBhY7jb3iOVtZNMbsMa60s7g9eG7ds/0sGg5/7e4+xaJ9StSyDXUseo7rzldETsWlueOjS+KnomzDO8dnLYcj9zsePkjmoJPMd7jTOPy83hBUqufwQ5s8nGrkELlW0qXJ5BCco4yakcWh3HpG83Yrh6prQSe32DgklcXUDWRI4CsQFfMWCdSa54dEORL8BVSrCsI=</ppms>
+				<areas encoding="npy zlib base64" shape="77" data_type="float64">eNqdyP0v1AEAx3GUeUh6wKmmurvs7sx5iHSc9BlK6oROx1021+0ePHQ77os8tNqsjWLlbii0WVxmS1RusrY8nPK8kUMeFrJmFopKHE066z/o88t7n1dROO9ipMDU5LrJDbpEmiom6Gwy/ZTMl84k02XJRBohUgiTCYl020NE8lSp0VMTRClS42ewWEwXJvkm+f9nPfWQT3PvCsbkp+UK6y9KfEwiOdMKxBgZFgY4Wshg1iYWt9zmguvDLuxpfg9K2Z4Ktpce5/edS7IiNeGYg696QTOAXdGer+vSR3CG4hLnnfsBIvOqN0E0PfZ4h81LnZthmxa3qkucwAPKBtVVNIWT6haS/MUTSO44JawxK7GVUXqaFq6CRKFZ0vSnwN5cM91/LxNUri6QujMcgpCV8ZxBNSzq7nvIVvPxjcYWW//MxkKrsm++JhtEnN8gp0iJjOaooarlfDxOrjNrOKGGjSvTslLFQ0rfxozV0Usom9Hkpsv5YIaSXjKj+BgbLlFnRWihKNid84sjh1dMd87EyjWUmneFEQf6oWbUNmZt9SDpe8rduf39yDy42NA52ovGaNbxksTn+FO0YrA0tiE4Pm2Uq8MI75Zbn1QHvVylrYwcQo7NI/4wtwOTfZSeeukQFMOyKx6ZHQjuLawl66vhrq2bJxmqkcCu4BwKa8fV6HYqRdkOvr6hWGCuA6c8N+Gslw5BY3aHO19FIY9+RBO7HAWFPV2bmOcH/8ZYkWOnH+LlvKVQWyGmFjpFjHgh5DsKVm0WA6CYznWz2ws8MzyVzM9dgCcxpCFEHPjHtnLYBAvjxeXl3HQWHAPfJvnYtKHXQffZsDkA0+UCjcHiHSLTY6qqvjbh8lIwY93oeQGCmh9Gn510pdQbfVE5oNz2NXerdd5sK4Sk7s2trWlEeKl+b1fg9O//BV0yP3s=</areas>
+				<phases encoding="npy zlib base64" shape="77" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+Rrm5jqaOgq1CuQDLoZRMAroAAB5/ht5</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:00</completed>
+				<metabolite_id>f7c61d3f-91a4-4f12-943c-3d3fd136680b</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="34" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RrGJjqaOgq1CuQDrnWlzxfe+8nuwGYh6pbGyuGw907Hi+1FHA73l4Xuca7jcPjTen9S0icOBwvriuqXfzkcFjL42boEcTpEdyt0nYvldKh8Nv2mdTanQ+Di8x+PlXE6yN3Skv+xlNOhyfNBQ+1GTod3Am56J7y4HLr6mvcHhnE53HhsKVAzj8vhrWvUNoZVXA4b6h6tWNPF52BS6W9lkcXvwPfZb9nLvfwOC8PcZgg/5nf4dVa3KUlawEHRaYuXRreAwz5Lp3wmHRkHiwqPsmOGMg5Fnyz4FprKOIToSt7uMpdxMM2xF021lnH4fOjlG3t7GYevqfxVmo4yDleKP35mdpVxmLT+YMQJLxmHqCWzb6Uryju4FEVt+a0p79AdrX2w30jeAQBW64nf</ppms>
+				<areas encoding="npy zlib base64" shape="34" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RrGJjqaOgq1CuQDrq6Wrz8i5yy3f+PcsOXEquX2H7l7Xl++t8Q+7oqOl8HHJfa7ZinGzg+4bN+6rpthc8xl+zzzvwqv51y2L7rd6vBs5WX7h3Uau2I5r9s3ic1YWC9z3b52QpTBk4PX7GPLJpckXrlmLzirq/05w0r7H6cOrdwntNJeRj71fM+CxfZS1f+N9DYttm+1Frlz/H24vZ6/xh0Lgdv2Hy1tVi5wvGG/SOVnT0XEdftypagrO/Wv2h/eGD6FUdDH3qNjw+0X3AfsmxO8J/78f95+1pqoyodAfvJixxVWL/bbF51dNg0kvvfOZqVbQPEi9uBwT6B4VF7+QpD460Myv8KB/JRrJ/7+/3/f/smmib9B9Pc7ED4Atg2uqg==</areas>
+				<phases encoding="npy zlib base64" shape="34" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RrGJjqaOgq1CuQDLoZRgAIAg/kbcg==</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:00</completed>
+				<metabolite_id>86fb55a1-9417-4760-978b-c2a34a62d896</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="2" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RpGOpo6CrUKFACus2eAwEfGYdvnv1cqNBUcAGHdJH0=</ppms>
+				<areas encoding="npy zlib base64" shape="2" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RpGOpo6CrUKFAAuJgYQ+GAPowEYDR2/</areas>
+				<phases encoding="npy zlib base64" shape="2" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RpGOpo6CrUKFAAuBjQAAAonG10=</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:00</completed>
+				<metabolite_id>884f7be8-fbce-43aa-bd0e-542f94886c28</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="8" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RoWOpo6CrUKFACujPWMS/dO+2Lv1Cv1mqX0q/3y886WRoICDvKP5N6aewg4TDWbr3DHU8Ah/8O34jP1Ag7lKhVdGY0CDpq3zmx4vl3AAQCyzTcs</ppms>
+				<areas encoding="npy zlib base64" shape="8" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RoWOpo6CrUKFACuAsN+QZOO7/bvZz29f7r8hz0P/wb7Dd8O2LPuNXK763/BPk2dI36axwF7lrZZxa4J5+2PRUwWPB+03/7h9VDVJXr77AEVSDl9</areas>
+				<phases encoding="npy zlib base64" shape="8" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RoWOpo6CrUKFAAuBgoBAC70G2M=</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:00</completed>
+				<metabolite_id>72a6393f-298e-409f-9cd3-890ff7c9c799</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="121" data_type="float64">eNqdjP031XcAx8tT9/v5fr/3+02jbmi3hptRcx0z0fRuFYvjIVsP1zEmD9M55nIv0vEwCeGgCN2z2p1kFneReywPEzcj5kwPzrJMpi0PLZE6yQqzu39h799er/N+v8/47fcNkK1ckbQiRRIRqQxXSNzEku1RrhIHsSRKrkhQhMWGyhURkf95z7AYZaTeK6PD4iL1vFnqJHWwcxCnif93iNNc98HpOgGYi2+rv2gX4NZEnEtNtwBP8q8GFw4IYCso1wkfCKDwW1o2nBHgUqk/ue9O4ad3GidMdlNo1vRXTxykIIpp/Go+kgK5MSw5kExB9fVebWE6haZt8qTEAgrKlr8myoop3NVZKL1UFGLUSx+9UlMoWvPE/lEthe5Dq2R5QxSM4rvu5sxSqFy3L+T6HAUn0/RvVEICKuV3rYE5Acn8cmhGRNDv7+jrJyY41GnQPupE8MLcwtDOlWA+I+D7+OMEsdDalhYSWKs3ylVlBHWWXtLucwSn7UI+1lUQbHh5WXOjjmD3tWBZTyNBT6uvyZoegrF5aZhrH8Hq0AtVjgMExb9cn8x6RKB7NjpyaobgnEPgiVUeNKqCyjDqT2PpQf1MRRANw9IhjclnNKxLDBLy42lsmI3tVafTmHL5wKu6gIasX6pSnKchnIo1OnyBxrEn/r2khsb6Nd6dxQ00mLWJ4x2tNMqFeQ8lXTSGxo0Gh/toEHblgvAmjVsLCclrB2lYuuhI3oj+f0uEQj5B40Vnj3jsNY3bzDPnP9wYPM78LWhxB4NTGfENRZ4MJhOyKx/vZdDRclFQFMDAtEKRs0XGwLWRz9gTyuAfm9i5w+EMxHVyq7JoButOZ2Y5xjCQlbdJtyYyMFeRy8UpDARm09EhGQx+6DrLGWfr+3dkRrm5DG5GmWpuv2SQP1jrmvuaQaexiJQYsOgS1j+/Y8Kil7/iIOJYrLbPHEwzY/Hjbo3SYD0Lsfe28KdWLCyHp6PL32JhO+lusWDLotu+4/g+D/1+xsZuIJDFxuUTfc0qFsqrFWeXzrPYmrnYFlfJoqX056Pu1SwWA99NNNGwCJUVGCve4JD53a9N96w4mIebTNXacMh4leo0tovDclcUL/iQQ9um/alv+nNoqWaTLfM5bCoYqfEp5iAZy5m3KudgezK8Qa3loDXKStU06bk5ROvRwaHVzX2rmYhHiff97H4xj5Zd9T5brHlkXTlpccCOR33j0+ZRJx66vLBlz/d4SI5dOx23jYfIUWNsvZ1H6tVAh4fv83BO+pP+ew8Pj4Ie10tePNIE96KsfHgESjc/V/vysDvzScNOfx7jpsHmCUU8zI4475gr4VEc8XmRoJzH7HF52pEqHsKjn9a2f8sjVNS6mF7L41/BZZ//</ppms>
+				<areas encoding="npy zlib base64" shape="121" data_type="float64">eNqdkPk3GwYAx2k9bc2tVKMjqm4zFDHGl7I2jxdMXtxXSlRQN6WyotW0aK2Oh2qIOIKOUldLxUPjiM5NZjbb0K6t7ZUxfWv22s3+hX1++35++35KPWkU7wBpqXSpLMNIRkpEsqE90fDzKDtDM6JhVEJyajI9PiwhOZLxnz9Lj0th7PuUaHoiY38bWVpZmhmbEb8i/m/k/h4s/4EtskKYagh14BtgtNSEJyaRcbGHoKI26AyXXQWBva8H2Cc9chlkXyR4njL/TcUb13RSM1anz+BPr72w5Bk6+Hk09ezaL1GyobzBWPeBdhfpjvKjBihF1TVY08phZkc5ZVFej6HA0n+aGWVwKjIPbwkrg6p98MIksQxC15Ua+R0VmOf23HDOvguO3EQn8aN74I8RdjQVOajsHl9VPTCLOZ8XPjk0DlpYSfCw5sCzIzSSIubi1qVFH+9JLpysWO5pfB5e54nbi3n1+PbVy68PFDegJEjmIEfSi0Jx6NPKqw2IztPIXFh4jCJ9e5lkr1A4VLVPHKmIQ6XzhblCHTsQd3a1zYPSYbyxO7+ifR4UzkxrP+kCnqdPOrDTWfDklBc6VKUhWF/WbulYLAz0thROF6TgOBqlEswTQY8svTTIp0OR1qWl/qspKKsCoziHq7CdjKoStFehaIEV/VzIh2xF0VIS9SF+CQl90RbGh/xL7tvlD/ng3tjyZwkL0VBpf2bNn4lUl4PhP3fs/9R8r3td0oElv/XpGDc+aOGOzns/AX8ULN0KDehHZD+3YOLDNATPGvvOWUwg/2aKGtOMDZMIxhO3GCFKadFYrOjG2FnJlRBiPdR7mHW7MiIMBzrRqtWmEE+mUIZbWyHJtryXYT8N09nb8qY1K/BKap54Sl4B67KyxRvBKMaU4xjnN4UgKIxHOK53oZtps5aZ34OUWLavh7sI866JOrKCAdysbi7J+HQEc8VHfBiydeh235xPJfNAXHSvU81rRDN1u+nH06UQD5Uv0KbyMe2nYhIc/gk6xA+8u96qIky4yDy53yuCmsNi1Ndi9Jplp3ZEB06I7iyPGhejsEb299c5TeCILbQOxxyFTa7AWs9PH9nauk2+iwSwZALH5ORUwe3aWv3YVhe5WTPbonOacLl/NNdZ2QHHpw63Kx1yxFpLwl2bL9zhReUYfFZFRuDjDfEjGRJEm5v9Q9skfG/N3+qJs4TE4s2z8fBhxL864aF0uw9B73WmJPRaWNhO8MIz2zEsTGQpxi5i1vVKv7R0G7KmCYTUd60YGfHVe2BJx+VOlwCeqBqHlO7HMb1M0VzR91ekbi9W6jVsnlxsQxpRVlcjqA2+vZRRsE3hdmwjm0o0wjve1J5/OgnfESQDDjwSgmaZWpUGRiA/HBAv8wzwL7Wh1zM=</areas>
+				<phases encoding="npy zlib base64" shape="121" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGRoY6mjoKtQpkAy6GUTAKRsGQBwBaPxt/</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:00</completed>
+				<metabolite_id>39fa61db-7f7a-4095-8465-87b60a19565e</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="23" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RpGxjqaOgq1CuQDrkUfL/kmCTA49Pj3Cq/7wuTQuscri7Ob2eFdTMOMWe+YHXQs9X5+bWFxuGKzz7T5OYvDjSDxxYU6rA5c/87tyn/I6vDHfLdhnBqbw6tLe2Y96xBwmLSv7arRHgEHq86yWarmgg7CfKfNZkcKOmwPFJ6emyXowLl40rqQJkGH1873C5/1CDpcfyvmdmqJoMM5vqVPZm4VdPh8bMEuoRuCDmb3FnhxBgs5qE/52+DbJuRg0yr6dI+evMP/VxNkWZPkHQDXaWpi</ppms>
+				<areas encoding="npy zlib base64" shape="23" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RpGxjqaOgq1CuQDLgYw4HBYbVi20sxxn/3xKIP1jVq77Z/ujNt5T/e6/QqR66EnC2/Zf7+p7ZHaet1eeiIv6xr5W/ayDGcKt9ftt2c2CN6ylGmX/aW41gf/btvZ5/n6mU1utbeP2r9sRujOA/an74l3/GU5YN9hvNFqovZB+9dfA5+8OrzP/llxjvikqgP2SbO3rE5fv9c+ZckrR/ut++0ZN1/rS1u+z36vtOQPv8/G9lNX64l1nzKxVz7Q/naZ9QP7hdKXdm/ouG8PAPLQczA=</areas>
+				<phases encoding="npy zlib base64" shape="23" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RpGxjqaOgq1CuQDLoYhCgASTRtw</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:03</completed>
+				<metabolite_id>b0b81f85-a128-4d14-8ffd-f6f905066f32</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="93" data_type="float64">eNqdkf1PzAEcxy9d1A0X0yH3+bpE3053nm4XNeatuZuyPKRQzXJ11wNxuTtMD8tj85CHRBQSRoTy0CoTIxndVh57wGnuIu2sEsnTFV//gvdvr/fe++y9zzt3UUTokkgn3iZeGqvVGeMMbKCEnR0/i5VJ2Hi9wWTQrI/RG7S6f75ak2zUcb4xUZOi49g3QCGTyiQZkv+XYJt93rcHjiGorOjZr0hzhXvVhjfT212xcKeX6YzWDWEb+x6yN91gS35Rl+4qgC3I58rRkwLoA52v2XsEOPv70sCwBCFkX7MGxVUL0fQo8ljGByHKY06EJpE7jqoFIvkTMXLu9zdILWI4lt7aHG4V4/J17/MDHWL4LMtXyvvEuFOWKLrpEGNOUlfHExeCfJYwrUlAqNySkd07nPAj2Noh9CD4Cv9M8x9NCHXqPswbR1g3dOixGiKEG7XBaglhgbOq7pM3ITXoeGGJD2HuqfnVF6SEz8Vn3xz0I+R+jz73dhpha73Uc7SC0LYhQDlESbB2tZ80zCSMzz/PPx1IOFCsXK6eR+h6t6Nnm5qwLC4weXsI4XlT5tq7SwirzJqkmjBC/sVhVtsKgjF6fGpYFOG2S+3jqFUEv5AidnMMQfWrXj9BSyhIuZfoSODuimPdY9cQzAbL3u3rCK88vdMVekJEaUWuyUCwaYOdSk0E/tK2vElphFGN4c4ntnLM5/uW7CC83BKb1buLsKez25i9j2DvoY/TDxISDnQXB+UQ4tYaWeERwuD83dWtBYQBy1j560KCV2tOdFsRIWm1Mf3GOcJig0BQXkxw3L+nG3eZ8KnQJWJ2KdfLvrpfVMFxbIO/qIr7Z3tZp+I2oeqZf8uYBwTe93JpXS2hzGLVXn1E6LsmMqnMhMaLXrL3DQSPU+ap5qeES6ebD2tfEjLlWS29jYTakd661mZCTcqtiI2vuX1+BVhkNi43JT6v3k54GCKquNrJ9Z7fspv9QshbsKZg0TeC+Efqs6JBDHTZK5Rz+Awql9f9/OrCILNopd8MNwaafrfJz0cw4B0q+R3lwWBXemRmFcPAc+zTjyMnMlA16/obVQz+AhIhVXE=</ppms>
+				<areas encoding="npy zlib base64" shape="93" data_type="float64">eNqdjf1T0gcAh9WlBFY2W63OMFaTry1nOXyrqz6myy49NQzwEJ2jAF1RJDBragmdifaiEok3D5WVb0vmBYpRlqdSnl1qNj3JsqzwKjXubJbOdrPsX+j57Xl+eTSx7Jg9XGenDKcsQiCU7ZcSW2jEVlEo4UcjRBKpXMo/nCKRCoSfeiRfLBPOd1ka/4hw3n03M/zW+9GO0z4fSjmjNJkR0gLb439SKfYbyAtqUvk8HcR691aWeeUjGAivn+NCbDD7/B9I7XgIKpjKTd0tCHS9T2ftuYH2zJmEXr+/8d5wVnNhbR+YBdfZmTH30Lxz0b4wSjfaTF1d6oBw7NINKX0tG9CYUrhk9DITTQfOHdyxPQm9wSsi757kAO9ZcfHyb6AW5fV7rsnFQqdLkdGkXGxt26aia+VItqoS9Z7VcDabFg4KirHYm1SUtvoypjafYkxLQrDsaPdoXKUW3hbueM9MBa73dK3Lr6yFvf650utAI5gB0rnkMQH087OqEQ22TbjfXCmuw4dxajrnFQfFXgmsY8+0cJnssNQ5KTBmOJN/tbsd6qx0WT7ZhNmIkLdzLDNqjaWeN8/dAXs07KRkaSp6GOUNrQtKMWS7msYa2Q2i59vTq1ytIF87mGQXSqG4e+mEm7gPrRuzZI0FA9AzqwZKNPewYbmof+rhbayJDVAU8S6Cxg6i3v+lDW+Jzpy5oGMgeaQOhffuh/1NdX0C5xbqWZteWz0GwdgbfkVhvwZxGG+4zj6M7Oc1lgW2AdQIHK7V/reRU2P7V5ugA/1JJak8aRCdvqY/C8Tt0JVnLI5w18Ci3N3EeXwGOa2p2ycFZmizeVYvURlSqMbwvT8akdmvuUIuLUR8idw73VoGl3FFJ5dsQYpHn38v9FBTcn4gf1kLzXdHaEvfGVG55TeHnK9F4WFDm+OvXCzbEaTsYx/ChDEsUcfTo7koSjWdocT37TSuNjkRa1++WPIrKRsZX68qnk1TI8olgvKs5CL4R980jDgrcJx+oqO56TRmFm30GY0PhYOuy3P7Q4Vpbb0/tzMQkkhTcJUhGsQrx3jFg/PgSLluXROhUPDybjX8tA9fiJa3fPX7LpyviE5aFxoL89P/nmT7B+MjtcN1PQ==</areas>
+				<phases encoding="npy zlib base64" shape="93" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqWxjqaOgq1CuQDLoZRMApGAAAAMP4bdw==</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:00</completed>
+				<metabolite_id>0fc55bfd-a27b-4ade-beec-22698090a299</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="4" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RomOpo6CrUKFACu/6tlolKsORxqbLmuLy7gd6h8/nvlxyAph0Nl++ZL6cs6AACo3Sk+</ppms>
+				<areas encoding="npy zlib base64" shape="4" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RomOpo6CrUKFAAuRgYQ4HCA0AxQ+oM9jAYA2iIeSQ==</areas>
+				<phases encoding="npy zlib base64" shape="4" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RomOpo6CrUKFAAuBgIAAMDMG18=</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:00</completed>
+				<metabolite_id>06304fa7-3759-4382-8c85-c0f58cd67eb7</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="59" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqmljqaOgq1CuQDruuvbLMr3bkdbjTfsblxnsdhwWP3xEmXeRxevDHM9v3I47A8fMf/xj88Dln8wUZBErwOJ00+P/dW4HWY/udSXK8Tr4Pdwbeih3x5HRI3+t16l8nrcG375qWKH/kclia3vG1nF3BQrfRr+iUr4MDldO9sgYmAQ82JCrNplgIOl+/GtfEFCDi8kM063Jkm4LDv+TtL/tMCDmzH8+9y3RRwiGV+9HrxPQEH+1M9e3sfCjjM88gOOvhewGHD34uV2V8EHNz794fx/xBw+NaT/1L/r4CD31YVjTWMgg7bomr31bEJOsRV52swcAs6FN6PDHwsIOiQ7cLOvklY0IFxY5W2iJigw4YZJoY6EoIObaVOz5VlBR0mzNGf164o6FD8nFG2Q03Qgb/E+YiZlqDD1Jipnct0BB0elTXvWqcn6JBrfW+9tImgQ0Bg57ztFoIOlw85eZTYCDrkL5DkZ7ATdJDXP7bZ0lnQQUjt0jc5V0GHkM5W7VQPQQeHhvBofy9BB8mZEzyi/QUdXiwzTv0UJOhQd9vU7nucoENEgJH9lQRBB99zh9bOSxN08F7SpthVKujAt61yvUW5oEMa+ypu+zuCDrwdyR+OfhJ0uPal67Afp5CD04pzPZl8Qg72MQK/PqgIOdQxyrRUWQs5AADI8dVw</ppms>
+				<areas encoding="npy zlib base64" shape="59" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqmljqaOgq1CuQDLiVjnQAHhkj7ZsueIydNr9qLHbkkezbpqv3FfPY152wP27+avIr//9WT9r17LB13Z1+3lz39++m/ndftHz2efkrz0Bl77ffMyX81j9kbXW/LCbv1yr7H/2Ga+eca+xn+bwvP2IXad39ZPCfdMMS++O/MWf88gu2l/vOFlEkE279R/99jFRJkP21ZuMWS5YH2UhflguO4D9nHrj45e+XqufYP77ElrndabF8m4hLJ/POgfXaXjeYZ4+32qyozlnzT32l/Y/LjxfufH7S3u+OnwfTkoH3PjNWPHmkutHdYMctcbsJe+zCuwomqXgfsF1w6s+qE+mL7DCbzZxJXDtpHmm7hEnddY38gpsd+xsxt9j/WV739Z7LN3mxe3ZbM9MP2h5k9n9Xq7rS/tix5o9DRg/YW594Wbk1ZY9+nseam/IZt9hXGYXeqOdbZS89b1zRl9l57YUuBJ7ud19ufzjhTYi2+2P5e1kxTs6Y19nudzHWM3NbYn1+X+WJVxxp7Q4mHXFOPbbN/bTa5Qch1m73b05cLt3itt7dNy7NjXrLGXu31htnfbm6z72gN+C5xcaY917eI+Hl719g7m2jt7ulcY7/0spbuDFED+9YLPt8fxxrYu75tfzRrsYH9up8ue2K2G9gLrQl9dP2ngf0Pc4k//y0N7QEOrgIN</areas>
+				<phases encoding="npy zlib base64" shape="59" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqmljqaOgq1CuQDLoZRMCwBAAULG3k=</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:46</completed>
+				<metabolite_id>0bc71a27-9f56-45c2-8b8c-2aa03eb17b3e</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="1" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGOpo6CrUKFAAuga6c579XcjoAAEBvHzY=</ppms>
+				<areas encoding="npy zlib base64" shape="1" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGOpo6CrUKFAAuRgYQUHIAAC9xG78=</areas>
+				<phases encoding="npy zlib base64" shape="1" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGOpo6CrUKFAAuBigAAC7lG1w=</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:00</completed>
+				<metabolite_id>af3acc91-28ae-4bee-9911-08b26fb1341c</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="59" data_type="float64">eNqdjNtL02EAhtVV62fO7yu6EAJdzDFn8xClNgl7hWEGVlIbNp1sw80Uc5PNtJpru/BCg7FE8dTBbmwUpotJbNoqMCxZBY3QGaShUbjZMg+rQKv1L/TcvQ+8T+cp2clSeWxMU4xJoNEaqwyCfK7gaPURgYgrqNYbGg1qnVJv0Gj/+SL1BaM26o016gZtdKfliEVCEdfM/X/i1f44adY8G4q1YyXDWgaOz1OR3loGltGs6aF+Br6ehR63i4G5UHvloZuBpIMt9wcYfFJ5+QU741HEznDl23bBYam1cMY5qJWcSG6c4CAosY0GfBxsapL64jITwfsm/Fmfm4jq8FjxTEEiFDVCxzYQDNs7DuiLCWQ3ugOzpQR31e/9ZXoCX2hH+WQzgf5ety3HSvCoc6Tuup1A9Ka+ZbCLIKw6fvlXD0FgbGuBc4ug0jTYrLpDcNb5eOjSIEEFbdObHxA8NzKrFS6CNqm4P9UT7V417R/wEqxbLbmLEwTLrDqVdZ5gX7tHRhYJmlgNvctfCFr7zi+ZQgQbsrS3ZSsEe1rTs4NrBAme1GdnYile3az0uFkUhSXvFO3bKYTXPjpDbIq8DeXKE4ZC6dicSUmg+Dod1JyjFHPuH0P2vRTil6c9k0kULUthdTiNgpeVMv40nULnzF7kZ0T/939fXM+keC33KxUHKV580EnTD1Ekf5cf7hqlGAlt3Z5yU1QZg3kxXopyXkQUH6aYnRvYXbBKoeH/4RkjFH8Bl1Pkmw==</ppms>
+				<areas encoding="npy zlib base64" shape="59" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqmljqaOgq1CuQDrpzrEp8vcgfYz6gu4gtpu2r/xkvouO66q/b+14yvF3Ndt1f4dZrbbN51+zUha4r9T1y312QyyrD8esP+sGRV2ofuV/ZRcu/CLVtz7NOkZ7Cbn3O2n/wl9Xv0Kmf7D28PNVm2O9tXyV+yyKxwslcW+HWkLdrJ/pfU2l8a9k72a2ZviWE6dtD+nv7ZRV2HD9o/OLrg3rsDB+39J53xerlyg/3mbW7LvIF01NpzZ9pWbLDntvzw+cCG9fa8+ydbtpSut58jeHpPwMb19g/m31G0Lltvv5Plzp9eIH/v+kNy84D8S9of3x9fuc7+7OnA9OXzj9rP5inh+867036z6u3Pd0sP2LNnLmvsX3DQPnZusJNY0jb7pTu3xu98vs3eMSZOKTx5m32CA5Nl3qtt9ut2X1/7MmWbfU7dpZToN9vsU808sr5sW2/vfFz7Y1TTevv/+1S9Xm1fb9+ne/B7XPN6+8PiXD97d6y3P5Y68Rp/y3p7nS9bZ/AcXmcfvOe9m/+Rdfarj/aI2B1dZ3/sJLdSJcNa+8QD4l1y59fYu6S1PnFmWWvfwsWZ5Xt5jf0Wi87ZB9nX2j9Kfi1icH2NvcNxxnd//6nY26dWrZ8iqmq/mu9zcY6Oqn3R1FUX3i1QtV8kOeWm7DZV+2qp9t/9p1XtAQXUBbA=</areas>
+				<phases encoding="npy zlib base64" shape="59" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqmljqaOgq1CuQDLoZRMCwBAAULG3k=</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:00</completed>
+				<metabolite_id>3b554cb1-c052-4ff2-9007-80ff35e4435f</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="1" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGOpo6CrUKFACudTJRKdb3mRwAPPYeQA==</ppms>
+				<areas encoding="npy zlib base64" shape="1" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGOpo6CrUKFAAuRgYQ4HAAAC89G6U=</areas>
+				<phases encoding="npy zlib base64" shape="1" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGOpo6CrUKFAAuBigAAC7lG1w=</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:00</completed>
+				<metabolite_id>7484cc6b-8637-4726-9375-b70d90ccc2fa</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="1" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGOpo6CrUKFACuTXKtrwN3cDkAAEC8Hu8=</ppms>
+				<areas encoding="npy zlib base64" shape="1" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGOpo6CrUKFAAuRgYQkHAAAC9dG7U=</areas>
+				<phases encoding="npy zlib base64" shape="1" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGOpo6CrUKFAAuBigAAC7lG1w=</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:00</completed>
+				<metabolite_id>85b344db-037f-4268-8e98-3e4402a53b7f</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="13" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGxjqaOgq1CuQDrv9zuax3Xud1WHQvZYtpKJ9DjKRR5taJfA4rj+yzyZ7L5/BlwoP/nzfzOaT97/746iafw4bTa7cUf+BzYHN4lpUezu9w8O4kQd0UfodAHg69D7n8DtUSCcfWLOB3iP6UuE11G7/DZHmuFH1jAQcAdO1Iiw==</ppms>
+				<areas encoding="npy zlib base64" shape="13" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGxjqaOgq1CuQDrj9XJ75u2uBqL9amFLQ7bp89j8/NcPELR+3T7ml+frl1rX1aqeHZeQ0n7FdYXiiQmrHL3vQWZ6zb02v2KqZLxE/1PLTvOd+oZGb8xL5Ndu7lGSeP2BeuiJc833jdPln8ENvmkkv2/2VMYt5/CbEHABjvTpE=</areas>
+				<phases encoding="npy zlib base64" shape="13" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGxjqaOgq1CuQDLgY6AQB+Gxtv</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:00</completed>
+				<metabolite_id>2fa15b9e-49cc-4866-b958-6d4ae46e0a0c</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="1" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGOpo6CrUKFACuTseEpxeUmB0AP5keoA==</ppms>
+				<areas encoding="npy zlib base64" shape="1" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGOpo6CrUKFAAuRgYQEHAAAC9NG60=</areas>
+				<phases encoding="npy zlib base64" shape="1" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGOpo6CrUKFAAuBigAAC7lG1w=</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:00</completed>
+				<metabolite_id>8e46ee56-8912-4401-aea9-e449523ea9a8</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="20" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RpGBjqaOgq1CuQDrqrbjT8it3E4TOznOHexgNPBSu74OsbJnA7vYibf+XOS02F1gddi39ecDvfa03UevON0SFyQ7TLtO6dDAINYnhcDl4PxvOfHKly4HL5feajKG8blIPcpuv3DPy6HH6ruxa0C3A7OWxsZNodwO4Sb3d+dHsvtwLmuPlEujdsh5PPFxg2Z3A4aWasuMHRzOxx1DS37c5DbYcN09y/aT7gdWjtm6SyZx+MAAFU1X0w=</ppms>
+				<areas encoding="npy zlib base64" shape="20" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RpGBjqaOgq1CuQDrt40keen813tjfgYz8hl7be/2v9ruXT+YftQtq3LlF4ftQ9oELCqNDhjzywQySHGPNX+a8jakza2d+3XtUk3CWhOt5ewubS0UPWG/f0ayb+munftHZIFliYB6YDzRU2ZQHHho8Lf1IHq8q+7RvIC9e26InX8GdNU+2Nd3meLgeb6Bh49oAy059L7xDVyQHvfTmEu1Ae6o9He+eL1Ald7AOHgYdg=</areas>
+				<phases encoding="npy zlib base64" shape="20" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RpGBjqaOgq1CuQDLoZBDgB8+htt</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:00</completed>
+				<metabolite_id>8a641743-c22d-4f46-833d-fd90274f822d</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="12" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGRjqaOgq1CuQDLuXVXHs/LPtiH6V6+lls0Vd7bmfZWIsKHofE+docXMd5HKariG3rnivgkNE5f+KXIwIO9jf/qqReEHBwZnIUOPddwEEk8GSdA7OgQ/OUVeUrtQQdurkP58iaCTr4mMrktcUKOgAACZI/6A==</ppms>
+				<areas encoding="npy zlib base64" shape="12" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGRjqaOgq1CuQDLqPVc2JvT/9uL3Pk0HPpjB/2990SC8+p3bNXnBYuGP7mgX2u1yuWjc822msE1y6527He3sj4hiXz9ZP2KW1FPAs/HbO3a02PVX92wj40orWn1OWYvfOLc2tMmTbYM79U2Z5wfo09AKdcSe4=</areas>
+				<phases encoding="npy zlib base64" shape="12" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqGRjqaOgq1CuQDLgYaAwCh8htu</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:03</completed>
+				<metabolite_id>a3613ff1-67af-4015-a8be-3c16f33e6778</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="53" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqmxjqaOgq1CuQDriSpRQsO5HI6eIirCAi843SQqy3yup3M5fC/8stOrSdcDo3cf2c99+J2yG34eGTVLG4Hq7yzLkyOPA6Kjw/mHZ3A4/DEmSn6+m9+h/SYaqezqgIOcQpOqcJ2Ag53omx+fUkVcDCc3CDBUyvjEBbR/8OzQ8bBhJ3p7vaNMg73xY+9ubhDxqF+Kc+Z9wdlHBZOt6lXPCLjkNa8gM/zsYzD8iK/9Lq3Mg5uaUtluL/JOHSfPsBx4q+MwyvrufPZZWUdhDmePeKTl3UwWmJutldL1mHbxY/LLhrKOlRnTHxbYw8Ur/ZSux8h6+Bw6nXR1DRZh08Wusyr1sg6fHD9+6LpnKyD8qHZUiIMcg6x5/deO8gu58C4dIHGNSE5h5XmEbnlonIOymay9/ebyDl0yVivSneUczj1X2Nxk7ucw9TsO99k/eUcQrtE1lhnyDmYTD0gJ1wp53CLcb3u2WlyDg7SaSKmq+Qc0raqHrI6LOew4JB73YtTcg6tVSaLKs7JObxJCMpVuC3n8DJXKfjnHzmHfoZb02f9B9r7dsZTDw55h4JIH8sn/PIO8+Jrr791lneQjnPyNEuWdwAAzDzHYw==</ppms>
+				<areas encoding="npy zlib base64" shape="53" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqmxjqaOgq1CuQDLsfzov86L+62n/UtzO2U+j77qD2evo9CrtnPOxt3W1jntv2vM58to49ds6+R7lD23H3L/jjj1UyhiXvsWeyerv2VtdfegtlR4mbbJXud0iqWKzoX7C+/SU/2kzhvf8z3yNSO0tP21wpnzxOQXWYvwiFh6rRznb1Lm5XKTfbp9lJ5WvyB847YL5isrvVky3r73xWfH97PO2y/9ulSI7M9R+ybpM+8OX7uvP269+c/Lxc5Z9/clzvzEf85e+uNHJ0TDx+zP3or9UD/qeX24uZC6wtTztnfOLDFzOBQnT0DGHywN75ooLJdb7u9R5xCl5v7OvtCv+Xys3yz7V3u7d90yrzdPjZ+fpBy7yH72JMPTpTvPWJf9/Dd8Y7C/fZ71Aq7ROYdtJd6ty7m8LSd9jeE+gW5uffan9VuP9B3eYd9w4bJZ1fE7rLvzvuyKrIo1d50pb2mw/sc+9R2LftbwY32Teus4lj+Bdq33hMOTtI/bD/Pq1AgZ8pB+5fvVrVn2hyyv15ZwW9mud8+a78Ec4X5XvsD2w3Slu/cZc989XFmn98e+1Dmxl3v4nbZ17Hx9eROLLRfGdN44L+4pz0AV9/kqA==</areas>
+				<phases encoding="npy zlib base64" shape="53" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqmxjqaOgq1CuQDLoZRMCQAANKFG3M=</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:00</completed>
+				<metabolite_id>45e16c8f-a94d-4162-957e-994f1bbbfeb7</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="44" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RomJjqaOgq1CuQDrkPtJb55eewO6lM+Gxq+YndoYl7zITSKw+E1v/ZViWscDorH7p+bwsPpoCt3oS8/kdPhgaN4Uc0PToePM9mNwn25HBRSLkgfYOd30N9z4PasGH6HjgJ/huZmfocpJ+wPxN7gd5hntOilVpC0A1/ekv7vIdIOAbdZfmxNlXaI9nqnppQh7ZDBYHdzb7a0g5Ef+6pDldIOh8TiHXyrpR3OVR4761Av7XD9pELZ7GnSDiyzX4SmzZJ2KP16f6bkHKD+WtY2+9XSDpd2iOrYrZN26Az57uOyUdqBsdqi+PA+aQczt7o+vkPSDmyCrlEbD0s7/J4fUP6yQ8bhWw6/0JVeGYdz//eeYZ0j4yCzo/u00zwZh4cut5OtF8o4vN/rxhW+QcYh+oJu/P1NMg7aeY3bw87KOKQIrGmMvSDjcHKmw+0rl2Qcfv9dl7f7gYzDvWrFvdFPZBw+FOQs/vRUxmFP44x/kT9kHA40tOxy/SXjAABfLrGJ</ppms>
+				<areas encoding="npy zlib base64" shape="44" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RomJjqaOgq1CuQDLrm1N27uEdxpv+Gh1fs7LLvsz+48EC/bfN3+yHHzaWbbbtuH2aQUvrt+3V7m8PK36Um37U8rHnKS37jTvjhlvlZL5k77Q3v7zs8SuGS/IbB6n4nKBfud9xO/SwWet//KIbz2oMUZ+2T1juiz75bYp98RYxJo9rZ/lmn781l9kP0xvpk173bfsHe+38JgbHXS/spCmY1Hvh6xv6Wl9+3KykB7zcRT7a5ePvbfUz27Dk1ytT+0wT26qdTSnmXT7M87dU/Ze0X/MGN8cMn+6L7fbp+vPbbXl7g4RfBFsL3hinMyfyNL7EO3P/+zQ9vBXij0csDCVVvsZZa2vqwK2Gov4D9l9cVTOfazJ7VcOva7wP6429Mt3Qse2+fuSuy0Ybps73Fi4quJXqfszzz/5LRyb6B9cN1X488P3OwDrC4taN2VYO9v/Kqw4N8R+yYRfmVt+5P2k77FaFbPuGG/wp7h5Se+CPuPQoGLkv5H2jedsfeSPbfEHgC2wsy3</areas>
+				<phases encoding="npy zlib base64" shape="44" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RomJjqaOgq1CuQDLoZRQFMAABnDG3M=</phases>
+			</simulation>
+			<simulation>
+				<started>2024-04-04T22:22:00</started>
+				<completed>2024-04-04T22:22:03</completed>
+				<metabolite_id>f2ba527f-b90d-4789-88d7-3147b575a150</metabolite_id>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<dim>0.0</dim>
+				<ppms encoding="npy zlib base64" shape="58" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqmFjqaOgq1CuQDLqa32W9ZQ97ZN6S/nj078Z29/pK5Kx9+e28v2pGsaMv0wV4kJ6bhKe8H+28vL0Q03/pg/05/f8G5Bx/sf932DN+ziMHBQv3WRo8NDA6vhUSVZV4yOPyoY2nq+Mbg0O79/Ze1AKNDB5/18WwJRocNUxs6/ioxOpRfn667NYzR4fVv6dJlcYwOZnUrNGcnMTqw7hcTN8xkdAhoVKkLqWN0WGrXsNSqidEhS6KOn62N0eHCrkT1f52MDi7yj89N7WV0OBr684b9FEaHgkPcb+8cYXSonrft0dYTjA4xrYm5EWcYHRYFX2pwusDo4HFm5ectlxkdjA96zCy7xejws3eX04l3QHXP1zF9+8roEHat4FTKX0YHnZyKTS+ZmByEcic/CzZlcpie/74j2IbJgVFOhKXPmclBIyJfV9eTycGnRvqmUzyTwxcTOZXfSUwOnl9l3vikMTkUnelh1MpicvhkWWjjlMvkUDIj+/7UAqD4qoaas0uZHJafmjRj/2omh3kOF59/2cjkcDrePeD9NiaHs/7Hkk5cZHKY8W35mUU3mBwqHjYVekkwO2xt+T7/pxyzw/cXJwPWOzA72F3dY5nowuyw7Vl5H3M7s4P+1vQv17uYHcysXR2yF/A4pHX0/rr+jMcBACQm5fE=</ppms>
+				<areas encoding="npy zlib base64" shape="58" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqmFjqaOgq1CuQDrj3bW1yDTD7aP3KImveB7br9XyfVXzf1P9rz/jFXT2K8bi+wZ/6dbI6f9qtcT8Y/Of7Jvl7eLHei8k37GfN+nXu4sMXeyCP1tNhRAXuWa4W+QQGt9jMYaisvBQnYv5vf+7N6xyJ7w39ClvKFk+yX9cfOs3VVsj9f1Kn2onSx/ba4Jx9aNCbbL8jmn1anymR/R37pZqevivYc7fW8zzpW2u9IYlzpzzjRvubSyb+PWJbaP2UNsfm8v8F++u7ZG7i3NtjHiSu5R0+Rt7deKijiumOV/YP7HR+Kjky0L3rP9MOAeZn9Q5YzMU3djfZ12jkveAob7aUVPmrIBsnbn9j1+KJi0Ub7SXFxRysDNtpfYQt1MJPss9d1PLalNlbSnvVm6Uu5hE32J5dtcbzguMleOmbCz6Cj/fZxQhrL3JMk7WdVWrvzBiy1f3nnAvet+h5798XBfZ4TFtr7CF3zXc9YY39pocDdz/Oq7Te0prvuk2Kwf9yyxaBo5jL7LYuy8jKNVtk7Xpl/rq2r15790pKNGY4M9hdU7lyrlZllHyLB0Fyxs9M+n/nHguzHs+19BHa0f27otneNlTvwcNpPO5V9e5exvS63b50U4etk9cvuSbJ43ux9lfb11wLlTDMf2LcfkOw5qnPfHgDTSfDF</areas>
+				<phases encoding="npy zlib base64" shape="58" data_type="float64">eNqb7BfqGxDJyFDGUK2eklqcXKRupaBuk2ahrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RqmFjqaOgq1CuQDLoZRMKwAACciG3g=</phases>
+			</simulation>
+		</simulations>
+	</experiment>
+</vespa_export>

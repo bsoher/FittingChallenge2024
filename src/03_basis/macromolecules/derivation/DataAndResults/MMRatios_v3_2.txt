@@ -1,0 +1,42 @@
+MM Ratios to total Creatine WITHOUT removing MM Concentrations of 0:
+
+
+0×0 char		GM		WM		CSF		RatioGMOverWM
+MM0_91_RatTotCr		0.14049		0.14225		NaN		0.9876
+MM1_21_RatTotCr		0.24459		0.24459		NaN		1
+MM1_43_RatTotCr		0.27756		0.27756		NaN		1
+MM1_67_RatTotCr		0.24555		0.24555		NaN		1
+MM2_04_RatTotCr		0.10171		0.043638		NaN		2.3307
+MM2_26_RatTotCr		0.066818		0.031351		NaN		2.1313
+MM2_99_RatTotCr		0.20266		0.22049		NaN		0.91915
+MM3_21_RatTotCr		0.35261		0.39498		NaN		0.89274
+MM3_77_RatTotCr		0.3532		0.34682		NaN		1.0184
+		
+		
+		
+MM Ratios to total Creatine WITH removing MM Concentrations of 0:		
+0×0 char		GM		WM		CSF		RatioGMOverWM
+MM0_91_RatTotCr		0.1439		0.14276		NaN		1.008
+MM1_21_RatTotCr		0.33197		0.33197		NaN		1
+MM1_43_RatTotCr		0.3684		0.3684		NaN		1
+MM1_67_RatTotCr		0.28418		0.28418		NaN		1
+MM2_04_RatTotCr		0.12099		0.08712		NaN		1.3887
+MM2_26_RatTotCr		0.092961		0.076448		NaN		1.216
+MM2_99_RatTotCr		0.20879		0.2236		NaN		0.93377
+MM3_21_RatTotCr		0.36345		0.40092		NaN		0.90653
+MM3_77_RatTotCr		0.41536		0.38955		NaN		1.0663
+		
+		
+ MM Ratios to total Creatine WITH removing MM values where absolute CRLB > 0.5*mean(CRLB-Concentration)		(calculated per volunteer and MM):		
+0×0 char		GM		WM		CSF		RatioGMOverWM
+MM0_91_RatTotCr		0.14049		0.14225		NaN		0.9876
+MM1_21_RatTotCr		0.24152		0.24152		NaN		1
+MM1_43_RatTotCr		0.27404		0.27404		NaN		1
+MM1_67_RatTotCr		0.2447		0.2447		NaN		1
+MM2_04_RatTotCr		0.099662		0.042158		NaN		2.364
+MM2_26_RatTotCr		0.045433		0.020042		NaN		2.2669
+MM2_99_RatTotCr		0.20234		0.22049		NaN		0.9177
+MM3_21_RatTotCr		0.35101		0.39498		NaN		0.88868
+MM3_77_RatTotCr		0.33077		0.33268		NaN		0.99428
+		
+		
