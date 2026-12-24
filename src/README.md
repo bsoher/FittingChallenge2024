@@ -163,9 +163,8 @@ subject's B0 map. In the assembly it is scaled with `lipid_r` x 8 x 10^4.
 Two in vivo measurements were used: reference 1 for all training datasets and
 seven testing datasets, and reference 2 (a different session, reconstructed to
 high spatial resolution with a projection-onto-convex-sets step) for
-`TestSub5`, there with `lipid_r` = 1/7. Reference 1 was acquired with the
-informed consent of the subject, which includes the public release of the
-data.
+`TestSub5`, there with `lipid_r` = 1/7. The references were acquired with
+informed consent, which includes the public release of the data.
 
 **B0 map.** The field map of the subject is rotated and cut like the
 anatomical image and converted to Hz. Its mean over the brain is subtracted
@@ -281,6 +280,8 @@ Data layout (`setPath.m` defines the folders):
         wet1_suppression.mat               from Zenodo
         MEMPR_iso1mm_RMS.nii.gz            from Zenodo (T1-weighted image, lipid reference 1, defaced)
         lipid_ref/                         from Zenodo (lipid reference 1, unpack lipid_ref.tar)
+        MEMPRAGE_RMS.nii.gz                from Zenodo (T1-weighted image, lipid reference 2, defaced; TestSub5 only)
+        lipid_ref_new/                     from Zenodo (lipid reference 2, unpack lipid_ref_new.tar; TestSub5 only)
     util/spm8/                             SPM8, not included
 
 1. Place each HCP subject of `subjects.csv` in `data/<ID>_3T/` and the Zenodo
@@ -290,6 +291,9 @@ Data layout (`setPath.m` defines the folders):
 
        ./register_donor_to_subject.sh ../data ../common/MEMPR_iso1mm_RMS.nii.gz <ID>_3T ...
        ./apply_transform.sh ../data ../common/lipid_ref <ID>_3T ...
+
+   For `TestSub5` (872764_3T), use `../common/MEMPRAGE_RMS.nii.gz` and
+   `../common/lipid_ref_new` instead.
 
 4. Run `06_synthesis/run_synthesis.m`. Each subject folder then holds
    `<ID>_lipid.mat`, `<ID>_water.mat`, `<ID>_meta_mm.mat` and `<ID>_all.mat`
@@ -316,8 +320,6 @@ whereas the original registration used it before defacing.
 
 ### What cannot be regenerated from this repository
 
-- `TestSub5`: lipid reference 2 (`lipid_ref_new/`, `MEMPRAGE_RMS.nii.gz`) is
-  not available.
 - The baselines of the testing data: the MRS-Sim call is not part of this
   code (parameters under "Signal model"). The baseline signals themselves are
   in the ground-truth files.
